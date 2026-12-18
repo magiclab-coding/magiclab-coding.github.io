@@ -33,11 +33,7 @@
         border-color 0.2s,
         box-shadow 0.2s;
     }
-    button:hover,
-    .upload:hover,
-    select:hover,
-    :focus-visible,
-    summary:hover {
+    :focus-visible {
       box-shadow: inset 0 0 0 1px var(--gold);
       outline: none;
     }
@@ -249,6 +245,21 @@
         flex: auto;
       }
     }
+    @media(min-width:961px){.workspace.adjust,main.adjust{display:grid!important;grid-template-columns:minmax(0,1fr) 18px var(--side,380px)!important;gap:0!important}.adjust>aside{min-width:0}.adjust.fold{--side:0px!important}.fold>aside{display:none}.splitter{grid-column:2;grid-row:1;cursor:col-resize;min-height:240px;display:grid;place-items:center;touch-action:none;background:linear-gradient(90deg,transparent 46%,var(--line) 46% 54%,transparent 54%)}.splitter button{min-width:18px!important;width:18px;padding:0!important;height:48px}}
+.sizer{cursor:row-resize;height:17px;text-align:center;line-height:13px;color:var(--gold);touch-action:none}
+.splitter:hover,.sizer:hover{background:#cf9e5344}
+    @media(max-width:960px){main{grid-template-columns:100%}#stage{position:static}.splitter{display:none}}
+    body.museum main.adjust{display:block!important}
+    body.museum :is(.splitter,.sizer){display:none}
+    summary{position:relative;padding-right:42px}
+    summary .infoBtn{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:none!important;background:transparent!important;color:var(--gold)!important}
+    #tools3d #pan{display:grid;place-items:center;padding:0}
+    #pan svg,.infoBtn svg{display:block}
+    #pan[aria-pressed=true]{color:#111!important;background:#edc489!important}
+    #tipBox{max-width:min(360px,90vw);color:inherit}
+    #scene{cursor:grab}
+    #scene:active{cursor:grabbing}
+    .tabs{flex-wrap:wrap}
   </style>
   <body>
     <header>
@@ -259,9 +270,11 @@
     </header>
     <nav></nav>
     <h1></h1>
+    <dialog id="tipBox"><p id="hint"></p><form method="dialog"><button>Cerrar</button></form></dialog>
     <main>
       <div id="stage">
         <div class="tabs">
+          <button id="reference">Restaurar modelo</button>
           <button data-view="scene">Escena</button
           ><button data-view="shadow">Sombra</button
           ><button data-view="source">Desde la luz</button
@@ -279,12 +292,13 @@
               title="Desplazar cámara"
               aria-label="Desplazar cámara"
             >
-              ✥</button
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 12V5a1.5 1.5 0 013 0v6-8a1.5 1.5 0 013 0v8-6a1.5 1.5 0 013 0v7-4a1.5 1.5 0 013 0v8q0 6-7 6-4 0-6-4l-4-7q1-3 5 1Z"/></svg></button
             ><button id="home" aria-label="Restablecer vista">↺</button>
           </div>
           <div id="status" role="status"></div>
         </div>
         <div class="tabs">
+          <select id="axis" aria-label="Eje de manipulación"><option value="auto">Libre</option><option>X</option><option>Y</option><option>Z</option></select>
           <button id="drag">Mover pieza</button
           ><button id="mark">Resaltar sombra</button
           ><button id="fade">Aislar</button><button id="rays">Rayos</button
@@ -319,7 +333,7 @@
       </div>
       <aside>
         <details open>
-          <summary>01　Silueta y composición</summary>
+          <summary>Silueta y composición</summary>
           <div class="box">
             <div class="row" id="pair">
               <button id="first">A</button><button id="second">B</button
@@ -370,7 +384,7 @@
           </div>
         </details>
         <details open>
-          <summary>02　Luz y receptor</summary>
+          <summary>Luz y receptor</summary>
           <div class="box">
             <div class="row">
               <label id="lampLabel"
@@ -408,7 +422,7 @@
           </div>
         </details>
         <details id="parts">
-          <summary>03　Piezas y orientación</summary>
+          <summary>Piezas y orientación</summary>
           <div class="box">
             <select id="piece" aria-label="Pieza activa"></select>
             <div id="coords"></div>
@@ -428,7 +442,7 @@
           </div>
         </details>
         <details>
-          <summary>04　Montaje y tolerancias</summary>
+          <summary>Montaje y tolerancias</summary>
           <div class="box">
             <div class="row">
               <label>Conjunto<select id="mount"></select></label
@@ -448,7 +462,7 @@
           </div>
         </details>
         <details>
-          <summary>05　Proyecto</summary>
+          <summary>Proyecto</summary>
           <div class="box">
             <button id="save">Guardar en este dispositivo</button
             ><button id="open">Recuperar proyecto</button>
@@ -487,6 +501,6 @@
       <div id="instructions"></div>
       <button id="pdf">Descargar guía PDF</button>
     </dialog>
-    <script type="module" src="./app.js?v=010"></script>
+    <script type="module" src="./app.js?v=011"></script>
   </body>
 </html>
