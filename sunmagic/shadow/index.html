@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="es">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>SunShadow · SunMagic</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      max-width: 1480px;
+      margin: auto;
+      padding: 0 12px 30px;
+      background: #111719;
+      color: #fff;
+      font: 15px/1.5 system-ui;
+    }
+    button,
+    select,
+    input,
+    .upload {
+      min-height: 40px;
+      padding: 7px 10px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      font: inherit;
+      font-size: 14px;
+      cursor: pointer;
+      min-width: 0;
+      max-width: 100%;
+      transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+    }
+    button:hover,
+    .upload:hover,
+    select:hover,
+    :focus-visible,
+    summary:hover {
+      box-shadow: inset 0 0 0 1px var(--gold);
+      outline: none;
+    }
+    main {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(325px, 30vw, 410px);
+      gap: 16px;
+      align-items: start;
+    }
+    #stage,
+    details,
+    dialog {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--panel);
+    }
+    #stage {
+      position: sticky;
+      top: 62px;
+    }
+    #scene {
+      width: 100%;
+      height: clamp(310px, 54vh, 700px);
+      touch-action: none;
+      display: block;
+      cursor: grab;
+    }
+    #scene:active {
+      cursor: grabbing;
+    }
+    .row,
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .tabs {
+      padding: 9px;
+    }
+    .row > * {
+      flex: 1;
+    }
+    details {
+      margin-bottom: 9px;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 600;
+      padding: 14px;
+    }
+    details[open] summary {
+      color: var(--gold);
+    }
+    .box {
+      padding: 0 14px 14px;
+      display: grid;
+      gap: 10px;
+    }
+    label,
+    small,
+    figcaption {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    label > input,
+    label > select {
+      display: block;
+      width: 100%;
+      margin-top: 4px;
+    }
+    label {
+      min-width: 0;
+    }
+    #bar a,
+    #tools a {
+      text-decoration: none;
+    }
+    figure {
+      margin: 0;
+      text-align: center;
+    }
+    figure canvas {
+      width: 100%;
+      display: block;
+      border-radius: 8px;
+      max-width: 132px;
+      margin: 0 auto 4px;
+    }
+    #mask {
+      cursor: crosshair;
+      touch-action: none;
+    }
+    #compare {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 1.3fr;
+      gap: 12px;
+      padding: 14px;
+      border-top: 1px solid var(--line);
+      align-items: center;
+    }
+    #score {
+      font: clamp(26px, 3vw, 42px) Georgia;
+      display: block;
+      color: var(--gold);
+    }
+    .view {
+      position: relative;
+    }
+    #hud {
+      position: absolute;
+      top: 14px;
+      left: 16px;
+      pointer-events: none;
+      color: #fcda99;
+      letter-spacing: 2px;
+      font: 12px system-ui;
+    }
+    #tools3d {
+      position: absolute;
+      right: 9px;
+      top: 44px;
+      display: grid;
+      gap: 5px;
+    }
+    #tools3d button {
+      width: 40px;
+      font-size: 18px;
+      padding: 0;
+    }
+    #status {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      max-width: 90%;
+      background: #102224e8;
+      color: #ffdfaa;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    #status:empty,
+    [hidden] {
+      display: none !important;
+    }
+    dialog {
+      overflow: auto;
+      width: 660px;
+      max-width: 96vw;
+      padding: 18px;
+    }
+    dialog::backdrop {
+      background: #0009;
+    }
+    footer {
+      margin: 14px 0;
+      color: var(--muted);
+    }
+    .close {
+      float: right;
+    }
+    body.museum :is(aside, #compare, h1, header, nav, footer) {
+      display: none !important;
+    }
+    body.museum main {
+      display: block;
+    }
+    body.museum #scene {
+      height: 80vh;
+    }
+    @media (max-width: 850px) {
+      main {
+        grid-template-columns: 100%;
+      }
+      #stage {
+        position: static;
+      }
+      body {
+        padding: 0 7px;
+      }
+      #scene {
+        height: 43vh;
+        min-height: 280px;
+      }
+      #compare {
+        gap: 6px;
+        padding: 8px;
+      }
+      #compare small,
+      figcaption {
+        font-size: 11px;
+      }
+      button,
+      .upload,
+      select,
+      input {
+        font-size: 13px;
+        padding: 6px;
+      }
+      .tabs {
+        gap: 4px;
+        padding: 6px;
+      }
+      #score {
+        font-size: 22px;
+      }
+      .tabs button {
+        flex: auto;
+      }
+    }
+  </style>
+  <body>
+    <header>
+      <a id="brand"></a>
+      <div class="actions">
+        <button id="help"></button><button id="export">Exportar</button>
+      </div>
+    </header>
+    <nav></nav>
+    <h1></h1>
+    <main>
+      <div id="stage">
+        <div class="tabs">
+          <button data-view="scene">Escena</button
+          ><button data-view="shadow">Sombra</button
+          ><button data-view="source">Desde la luz</button
+          ><button data-view="piece">Detalle</button
+          ><button id="orbit">Órbita</button><button id="museum">Museo</button>
+        </div>
+        <div class="view">
+          <canvas id="scene" aria-label="Escultura 3D y receptor"></canvas>
+          <div id="hud"></div>
+          <div id="tools3d">
+            <button id="plus" aria-label="Acercar">+</button
+            ><button id="minus" aria-label="Alejar">−</button
+            ><button
+              id="pan"
+              title="Desplazar cámara"
+              aria-label="Desplazar cámara"
+            >
+              ✥</button
+            ><button id="home" aria-label="Restablecer vista">↺</button>
+          </div>
+          <div id="status" role="status"></div>
+        </div>
+        <div class="tabs">
+          <button id="drag">Mover pieza</button
+          ><button id="mark">Resaltar sombra</button
+          ><button id="fade">Aislar</button><button id="rays">Rayos</button
+          ><button id="play">Montaje</button><button id="undo">Deshacer</button>
+        </div>
+        <div id="compare">
+          <figure>
+            <canvas
+              id="mask"
+              width="192"
+              height="192"
+              aria-label="Editar objetivo"
+            ></canvas>
+            <figcaption>Objetivo ✎</figcaption>
+          </figure>
+          <figure>
+            <canvas id="actual" width="192" height="192"></canvas>
+            <figcaption>Proyección</figcaption>
+          </figure>
+          <figure>
+            <canvas id="diff" width="192" height="192"></canvas>
+            <figcaption>Diferencia</figcaption>
+          </figure>
+          <div>
+            <output id="score"></output
+            ><small
+              >Coincidencia<br /><span style="color: #e57957">●</span>
+              Falta<br /><span style="color: #539edb">●</span> Sobra</small
+            >
+          </div>
+        </div>
+      </div>
+      <aside>
+        <details open>
+          <summary>01　Silueta y composición</summary>
+          <div class="box">
+            <div class="row" id="pair">
+              <button id="first">A</button><button id="second">B</button
+              ><button id="alternate">Alternar</button>
+            </div>
+            <div class="row">
+              <label class="upload"
+                >↑ Cargar imagen<input
+                  type="file"
+                  id="upload"
+                  accept="image/*"
+                  hidden /></label
+              ><button id="invert">Invertir</button>
+            </div>
+            <div class="row">
+              <label>Galería<select id="sample"></select></label
+              ><label>Resolución<select id="n"></select></label>
+            </div>
+            <div class="row">
+              <label>Geometría<select id="form"></select></label
+              ><label
+                >Divisiones<input id="count" type="number" min="1" max="12"
+              /></label>
+            </div>
+            <div class="row">
+              <label
+                >Ancho · mm<input
+                  id="size"
+                  type="number"
+                  min="32"
+                  max="120" /></label
+              ><label
+                >Espesor · mm<input
+                  id="wall"
+                  type="number"
+                  min="0.5"
+                  max="12"
+                  step=".5" /></label
+              ><label
+                >Relieve · mm<input id="relief" type="number" min="0" max="16"
+              /></label>
+            </div>
+            <small id="tip"></small>
+            <div class="row">
+              <button id="generate" class="primary">Generar piezas</button
+              ><button id="best">Optimizar</button>
+            </div>
+          </div>
+        </details>
+        <details open>
+          <summary>02　Luz y receptor</summary>
+          <div class="box">
+            <div class="row">
+              <label id="lampLabel"
+                >Iluminación<select id="kind"></select></label
+              ><label
+                >Plano · °<input id="tilt" type="number" min="0" max="90"
+              /></label>
+            </div>
+            <small
+              >0° pared · 90° suelo. Cambia la luz para ensayar el mismo
+              montaje.</small
+            >
+            <div class="row" id="beam"></div>
+            <div class="row" id="sun">
+              <label>Fecha<input id="date" type="date" /></label
+              ><label
+                >Latitud<input
+                  type="number"
+                  id="lat"
+                  step=".01"
+                  min="-90"
+                  max="90" /></label
+              ><label>Hora solar<input id="time" type="time" /></label>
+            </div>
+            <div id="day" class="row">
+              <input
+                type="range"
+                min="0"
+                max="1439"
+                id="minute"
+                aria-label="Minuto solar"
+              /><button id="run">Simular</button>
+            </div>
+            <small id="origin"></small>
+          </div>
+        </details>
+        <details id="parts">
+          <summary>03　Piezas y orientación</summary>
+          <div class="box">
+            <select id="piece" aria-label="Pieza activa"></select>
+            <div id="coords"></div>
+            <div class="row">
+              <button id="fit">Buscar orientación</button
+              ><button id="restore">Resolver</button>
+            </div>
+            <div class="row">
+              <select id="solid" aria-label="Objeto común"></select
+              ><button id="add">+ Añadir</button
+              ><label class="upload"
+                >↑ STL<input type="file" accept=".stl" id="stl" hidden
+              /></label>
+            </div>
+            <button id="remove">Retirar pieza</button
+            ><small id="properties"></small>
+          </div>
+        </details>
+        <details>
+          <summary>04　Montaje y tolerancias</summary>
+          <div class="box">
+            <div class="row">
+              <label>Conjunto<select id="mount"></select></label
+              ><label
+                >Varilla · mm<input
+                  id="rod"
+                  type="number"
+                  min=".4"
+                  max="5"
+                  step=".1"
+              /></label>
+            </div>
+            <label>Pieza activa<select id="specific"></select></label
+            ><small id="anchor"></small
+            ><button id="test">Ensayar ±1 mm y ±1°</button
+            ><output id="result"></output>
+          </div>
+        </details>
+        <details>
+          <summary>05　Proyecto</summary>
+          <div class="box">
+            <button id="save">Guardar en este dispositivo</button
+            ><button id="open">Recuperar proyecto</button>
+          </div>
+        </details>
+      </aside>
+    </main>
+    <footer>
+      <a href="../changelog.html#shadow">SunShadow 0.1.0</a>　·　SunMagic
+      0.8.0　·　SunEngine 0.5.0
+    </footer>
+    <dialog id="guide">
+      <button class="close">Cerrar</button>
+      <h2>Manual · SunShadow</h2>
+      <div class="folio">
+        <em>SunShadow　/　Cuaderno de campo</em
+        ><strong>Una escultura, dos sombras</strong
+        ><svg
+          style="width: 100%; height: auto"
+          viewBox="0 0 320 88"
+          fill="none"
+          stroke="#edc489"
+        >
+          <path
+            d="M10 80H310M55 8 210 80M265 8 110 80M55 8 170 80M265 8 150 80"
+          />
+          <circle cx="55" cy="8" r="6" />
+          <circle cx="265" cy="8" r="6" />
+          <path
+            fill="#40837b"
+            d="M128 46 154 30 157 57 131 68ZM163 60 162 25 187 42 190 66Z"
+          />
+          <path stroke-width="5" d="M110 80H150M170 80H210" />
+        </svg>
+      </div>
+      <div id="instructions"></div>
+      <button id="pdf">Descargar guía PDF</button>
+    </dialog>
+    <script type="module" src="./app.js?v=010"></script>
+  </body>
+</html>
