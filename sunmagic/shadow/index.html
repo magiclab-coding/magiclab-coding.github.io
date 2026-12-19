@@ -260,6 +260,8 @@
     #scene{cursor:grab}
     #scene:active{cursor:grabbing}
     .tabs{flex-wrap:wrap}
+    .instrument #reference{font:500 14px system-ui;min-height:40px}
+    @media(max-width:540px){#stage .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#stage .tabs button{min-width:0;padding-inline:2px}}
   </style>
   <body>
     <header>
@@ -274,7 +276,6 @@
     <main>
       <div id="stage">
         <div class="tabs">
-          <button id="reference">Restaurar modelo</button>
           <button data-view="scene">Escena</button
           ><button data-view="shadow">Sombra</button
           ><button data-view="source">Desde la luz</button

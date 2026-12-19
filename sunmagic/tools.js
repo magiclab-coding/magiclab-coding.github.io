@@ -9,7 +9,7 @@ body .infoBtn{position:absolute;right:0;top:50%;transform:translateY(-50%);borde
 #infobox{max-width:min(440px,93vw);max-height:85vh;overflow:auto;border:1px solid var(--line);border-radius:16px;padding:24px}
 #infobox::backdrop{background:#08131399}
 #infobox svg{max-width:100%;color:var(--gold)}
-#styles[hidden],#inspection[hidden]{display:none!important}
+#inspection[hidden]{display:none!important}
 h1:has(#variant){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 h1 .local-tabs{display:flex;flex-wrap:wrap;margin:0;padding:0;gap:4px}
 h1 :is(.local-tabs button,#reference,#defaults){font:500 14px system-ui;min-height:36px;margin:0;padding:6px 10px}
