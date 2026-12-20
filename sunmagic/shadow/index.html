@@ -250,13 +250,25 @@
 .splitter:hover,.sizer:hover{background:#cf9e5344}
     @media(max-width:960px){main{grid-template-columns:100%}#stage{position:static}.splitter{display:none}}
     body.museum main.adjust{display:block!important}
-    body.museum :is(.splitter,.sizer){display:none}
+    body.museum main.adjust :is(.splitter,.sizer){display:none!important}
+    body.museum #stage{position:fixed!important;inset:0;z-index:1000;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom);background:var(--panel)}
+    body.museum #stage .view{min-height:0;overflow:hidden}
+    body.museum #stage #scene{height:100%!important;min-height:0!important}
+    body.museum #stage .tabs{flex-wrap:nowrap;overflow-x:auto;min-width:0;background:var(--panel)}
+    body.museum #stage .tabs>*{flex:none}
+    body.museum #stage .view+.tabs,body.museum #stage .tabs:has(#undo){padding-right:clamp(150px,16vw,220px)}
+    body.museum{overflow:hidden}
     summary{position:relative;padding-right:42px}
     summary .infoBtn{position:absolute;right:4px;top:50%;transform:translateY(-50%);border:none!important;background:transparent!important;color:var(--gold)!important}
     #tools3d #pan{display:grid;place-items:center;padding:0}
     #pan svg,.infoBtn svg{display:block}
     #pan[aria-pressed=true]{color:#111!important;background:#edc489!important}
     #tipBox{max-width:min(360px,90vw);color:inherit}
+    #hanging{min-width:0;margin:10px 0;padding:12px;border:1px solid var(--line);border-radius:12px}
+    #hanging legend{font-weight:600;padding:0 6px}
+    #hanging :is(small,output){display:block;font-size:14px;line-height:1.55;margin-top:8px}
+    #hanging #clearance{color:var(--gold);font-variant-numeric:tabular-nums}
+    #suspend{width:100%;margin-top:10px}
     #scene{cursor:grab}
     #scene:active{cursor:grabbing}
     .tabs{flex-wrap:wrap}
@@ -303,24 +315,24 @@
           <button id="drag">Mover pieza</button
           ><button id="mark">Resaltar sombra</button
           ><button id="fade">Aislar</button><button id="rays">Rayos</button
-          ><button id="play">Montaje</button><button id="undo">Deshacer</button>
+          ><button id="play" title="Recuperar la posición y el giro de las piezas">Solución</button><button id="undo">Deshacer</button>
         </div>
         <div id="compare">
           <figure>
             <canvas
               id="mask"
-              width="192"
-              height="192"
+              width="768"
+              height="768"
               aria-label="Editar objetivo"
             ></canvas>
             <figcaption>Objetivo ✎</figcaption>
           </figure>
           <figure>
-            <canvas id="actual" width="192" height="192"></canvas>
+            <canvas id="actual" width="512" height="512"></canvas>
             <figcaption>Proyección</figcaption>
           </figure>
           <figure>
-            <canvas id="diff" width="192" height="192"></canvas>
+            <canvas id="diff" width="512" height="512"></canvas>
             <figcaption>Diferencia</figcaption>
           </figure>
           <div>
@@ -336,9 +348,12 @@
         <details open>
           <summary>Silueta y composición</summary>
           <div class="box">
-            <div class="row" id="pair">
+            <div id="pair">
+              <label>Proyecciones<select id="views"><option>2</option><option>3</option><option>4</option></select></label>
+              <div class="row">
               <button id="first">A</button><button id="second">B</button
-              ><button id="alternate">Alternar</button>
+              ><button id="third">C</button><button id="fourth">D</button>
+              </div><button id="alternate">Alternar</button>
             </div>
             <div class="row">
               <label class="upload"
@@ -359,6 +374,7 @@
                 >Divisiones<input id="count" type="number" min="1" max="12"
               /></label>
             </div>
+            <label>Holgura mínima entre piezas · mm<input id="gap" type="number" min=".5" max="40" step=".5"></label>
             <div class="row">
               <label
                 >Ancho · mm<input
@@ -429,7 +445,7 @@
             <div id="coords"></div>
             <div class="row">
               <button id="fit">Buscar orientación</button
-              ><button id="restore">Resolver</button>
+              >
             </div>
             <div class="row">
               <select id="solid" aria-label="Objeto común"></select
@@ -456,6 +472,15 @@
                   step=".1"
               /></label>
             </div>
+            <fieldset id="hanging" hidden>
+              <legend>Giro libre · 360°</legend>
+              <label>Taladro<select id="bore"><option>Ciego</option><option>Pasante</option><option>Piloto para hembrilla</option></select></label>
+              <div class="row"><label>Ø · mm<input id="diameter" type="number" min=".3" max="15" step=".1"></label>
+              <label>Fondo · mm<input id="depth" type="number" min=".5" max="50" step=".1"></label>
+              </div>
+              <small>Material homogéneo. El piloto requiere roscado posterior. Comprueba el diámetro del hilo. Usa un haz paralelo. Se recalcula el conjunto al generar.</small>
+              <button id="suspend">Generar y perforar</button><output id="clearance"></output>
+            </fieldset>
             <label>Pieza activa<select id="specific"></select></label
             ><small id="anchor"></small
             ><button id="test">Ensayar ±1 mm y ±1°</button
@@ -472,8 +497,8 @@
       </aside>
     </main>
     <footer>
-      <a href="../changelog.html#shadow">SunShadow 0.1.0</a>　·　SunMagic
-      0.8.0　·　SunEngine 0.5.0
+      <a href="../changelog.html#shadow">SunShadow 0.2.0</a>　·　SunMagic
+      0.9.0　·　SunEngine 0.5.0
     </footer>
     <dialog id="guide">
       <button class="close">Cerrar</button>
@@ -502,6 +527,6 @@
       <div id="instructions"></div>
       <button id="pdf">Descargar guía PDF</button>
     </dialog>
-    <script type="module" src="./app.js?v=011"></script>
+    <script type="module" src="./app.js?v=020"></script>
   </body>
 </html>
