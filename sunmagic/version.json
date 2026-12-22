@@ -1,13 +1,13 @@
 {
-  "magic": "0.9.0",
-  "digital": "0.8.0",
+  "magic": "0.10.0",
+  "digital": "0.9.0",
   "video": "0.7.0",
   "picture": "0.7.0",
   "poem": "0.7.0",
   "calendar": "0.7.0",
-  "ring": "0.8.0",
-  "engine": "0.5.0",
+  "ring": "0.9.0",
+  "engine": "0.6.0",
   "custom": "0.7.0",
-  "planar": "0.8.0",
-  "shadow": "0.2.0"
+  "planar": "0.9.0",
+  "shadow": "0.3.0"
 }

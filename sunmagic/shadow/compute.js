@@ -1,0 +1,1 @@
+import{a as r}from"./chunk-GPRFEJBK.js";import"./chunk-OKAGO5DU.js";import"./chunk-3FVCFN4P.js";import"./chunk-5BEVYMCJ.js";self.onmessage=async({data:{type:e,state:a,options:t}})=>{try{let s=await r(e,a,t,(...o)=>postMessage({progress:o}));postMessage({result:s},e==="export"?[s.buffer]:[])}catch(s){postMessage({error:s.message||String(s)})}};
