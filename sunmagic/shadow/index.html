@@ -156,7 +156,8 @@
     #tools3d {
       position: absolute;
       right: 9px;
-      top: 44px;
+      top: 50%;
+      transform: translateY(-50%);
       display: grid;
       gap: 5px;
     }
@@ -274,7 +275,17 @@
     .tabs{flex-wrap:wrap}
     .instrument #reference{font:500 14px system-ui;min-height:40px}
     @media(max-width:540px){#stage .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#stage .tabs button{min-width:0;padding-inline:2px}}
-  </style>
+  #working{position:fixed;inset:auto 0 24px;margin:auto;width:min(425px,94vw);padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:inherit}
+    #working::backdrop{background:#07191933}
+    #working time{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gold)}
+    #working progress{width:100%;accent-color:var(--gold);height:8px;margin:12px 0}
+    #working .row{justify-content:space-between;align-items:center}
+    #fuseList{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+    #fuseList label{display:flex;align-items:center;gap:5px;flex-direction:row;cursor:pointer}
+    #fuseList input{width:18px;height:18px;accent-color:var(--gold)}
+    #join{min-width:0;border:1px solid var(--line);border-radius:10px}
+    #join button{width:100%;margin-top:8px}
+    </style>
   <body>
     <header>
       <a id="brand"></a>
@@ -284,6 +295,11 @@
     </header>
     <nav></nav>
     <h1></h1>
+    <dialog id="working" aria-labelledby="task">
+      <div class="row"><strong role="status" id="task"></strong><time id="elapsed"></time></div>
+      <progress aria-label="Progreso" id="progress"></progress>
+      <button id="cancel">Cancelar</button>
+    </dialog>
     <dialog id="tipBox"><p id="hint"></p><form method="dialog"><button>Cerrar</button></form></dialog>
     <main>
       <div id="stage">
@@ -312,7 +328,7 @@
         </div>
         <div class="tabs">
           <select id="axis" aria-label="Eje de manipulación"><option value="auto">Libre</option><option>X</option><option>Y</option><option>Z</option></select>
-          <button id="drag">Mover pieza</button
+          <button id="all" title="Girar o trasladar todas las piezas alrededor de su centro común">Conjunto</button><button id="drag">Trasladar</button
           ><button id="mark">Resaltar sombra</button
           ><button id="fade">Aislar</button><button id="rays">Rayos</button
           ><button id="play" title="Recuperar la posición y el giro de las piezas">Solución</button><button id="undo">Deshacer</button>
@@ -383,7 +399,7 @@
                   min="32"
                   max="120" /></label
               ><label
-                >Espesor · mm<input
+                 title="Espesor base del volumen. El espesor final varía con la curvatura.">Espesor · mm<input
                   id="wall"
                   type="number"
                   min="0.5"
@@ -442,7 +458,7 @@
           <summary>Piezas y orientación</summary>
           <div class="box">
             <select id="piece" aria-label="Pieza activa"></select>
-            <div id="coords"></div>
+            <small id="scope"></small><div id="coords"></div>
             <div class="row">
               <button id="fit">Buscar orientación</button
               >
@@ -456,6 +472,13 @@
             </div>
             <button id="remove">Retirar pieza</button
             ><small id="properties"></small>
+            <fieldset id="join">
+              <legend>Fusionar piezas</legend>
+              <div id="fuseList"></div>
+              <small>Si están separadas se añadirá un puente. La sombra puede cambiar.</small>
+              <small id="freeWarning">La suspensión pasará a Libre. Se conservan las perforaciones, sin garantía de equilibrio.</small>
+              <button id="fuse">Fusionar selección</button>
+            </fieldset>
           </div>
         </details>
         <details>
@@ -464,7 +487,7 @@
             <div class="row">
               <label>Conjunto<select id="mount"></select></label
               ><label
-                >Varilla · mm<input
+                >Ø varilla · mm<input
                   id="rod"
                   type="number"
                   min=".4"
@@ -478,7 +501,7 @@
               <div class="row"><label>Ø · mm<input id="diameter" type="number" min=".3" max="15" step=".1"></label>
               <label>Fondo · mm<input id="depth" type="number" min=".5" max="50" step=".1"></label>
               </div>
-              <small>Material homogéneo. El piloto requiere roscado posterior. Comprueba el diámetro del hilo. Usa un haz paralelo. Se recalcula el conjunto al generar.</small>
+              <small>Material homogéneo. El piloto requiere roscado posterior. Comprueba el diámetro del hilo. Con foco puntual, deja espacio para el giro. Se recalcula el conjunto al generar.</small>
               <button id="suspend">Generar y perforar</button><output id="clearance"></output>
             </fieldset>
             <label>Pieza activa<select id="specific"></select></label
@@ -497,8 +520,8 @@
       </aside>
     </main>
     <footer>
-      <a href="../changelog.html#shadow">SunShadow 0.2.0</a>　·　SunMagic
-      0.9.0　·　SunEngine 0.5.0
+      <a href="../changelog.html#shadow">SunShadow 0.3.0</a>　·　SunMagic
+      0.10.0　·　SunEngine 0.6.0
     </footer>
     <dialog id="guide">
       <button class="close">Cerrar</button>
@@ -527,6 +550,6 @@
       <div id="instructions"></div>
       <button id="pdf">Descargar guía PDF</button>
     </dialog>
-    <script type="module" src="./app.js?v=020"></script>
+    <script type="module" src="./app.js?v=030"></script>
   </body>
 </html>
