@@ -273,8 +273,7 @@
     #scene{cursor:grab}
     #scene:active{cursor:grabbing}
     .tabs{flex-wrap:wrap}
-    .instrument #reference{font:500 14px system-ui;min-height:40px}
-    @media(max-width:540px){#stage .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#stage .tabs button{min-width:0;padding-inline:2px}}
+    @media(max-width:540px){#stage .tabs:has([data-view]){grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px}#stage .tabs [data-view],#orbit,#museum{font-size:13px}#stage .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#stage .tabs button{min-width:0;padding-inline:2px}}
   #working{position:fixed;inset:auto 0 24px;margin:auto;width:min(425px,94vw);padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:inherit}
     #working::backdrop{background:#07191933}
     #working time{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gold)}
@@ -306,7 +305,7 @@
         <div class="tabs">
           <button data-view="scene">Escena</button
           ><button data-view="shadow">Sombra</button
-          ><button data-view="source">Desde la luz</button
+          ><button data-view="source" title="Mirar desde la fuente de luz">Luz</button
           ><button data-view="piece">Detalle</button
           ><button id="orbit">Órbita</button><button id="museum">Museo</button>
         </div>
@@ -475,9 +474,9 @@
             <fieldset id="join">
               <legend>Fusionar piezas</legend>
               <div id="fuseList"></div>
-              <small>Si están separadas se añadirá un puente. La sombra puede cambiar.</small>
+              <small>Superponer lleva las piezas marcadas sobre la primera siguiendo la luz. Después puedes ajustarlas a mano. Fusionar las convierte en un solo cuerpo.</small>
               <small id="freeWarning">La suspensión pasará a Libre. Se conservan las perforaciones, sin garantía de equilibrio.</small>
-              <button id="fuse">Fusionar selección</button>
+              <div class="row"><button id="overlay">Superponer</button><button id="fuse">Fusionar</button></div>
             </fieldset>
           </div>
         </details>
@@ -520,37 +519,14 @@
       </aside>
     </main>
     <footer>
-      <a href="../changelog.html#shadow">SunShadow 0.3.0</a>　·　SunMagic
-      0.13.0　·　SunEngine 0.6.0
+      <a href="../changelog.html#shadow">SunShadow 0.4.0</a>　·　SunMagic
+      0.14.0　·　SunEngine 0.6.0
     </footer>
-    <dialog id="guide">
-      <button class="close">Cerrar</button>
-      <h2>Manual · SunShadow</h2>
-      <div class="folio">
-        <em>SunShadow　/　Cuaderno de campo</em
-        ><strong>Una escultura, dos sombras</strong
-        ><svg
-          style="width: 100%; height: auto"
-          viewBox="0 0 320 88"
-          fill="none"
-          stroke="#edc489"
-        >
-          <path
-            d="M10 80H310M55 8 210 80M265 8 110 80M55 8 170 80M265 8 150 80"
-          />
-          <circle cx="55" cy="8" r="6" />
-          <circle cx="265" cy="8" r="6" />
-          <path
-            fill="#40837b"
-            d="M128 46 154 30 157 57 131 68ZM163 60 162 25 187 42 190 66Z"
-          />
-          <path stroke-width="5" d="M110 80H150M170 80H210" />
-        </svg>
-      </div>
-      <div id="instructions"></div>
-      <button id="pdf">Descargar guía PDF</button>
+    <dialog id="guide" class="guideBook" aria-labelledby="guideTitle">
+      <div class="guideBar"><h2 id="guideTitle">SunShadow · Manual</h2><button id="pdf" class="primary">Cuaderno PDF</button><button class="close" aria-label="Cerrar manual">×</button></div>
+      <div id="instructions" class="guideText"></div>
     </dialog>
-    <script type="module" src="./app.js?v=033"></script>
-    <script defer src="../lessons.js?v=0130"></script>
+    <script type="module" src="./app.js?v=040"></script>
+    <script defer src="../lessons.js?v=0140"></script>
   </body>
 </html>
