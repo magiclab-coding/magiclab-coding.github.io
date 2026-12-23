@@ -63,6 +63,12 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 #modelGuide:modal,#clockList:modal{height:fit-content}
 @media(max-width:500px){#chooseClock{font-size:15px;gap:4px}#clockList,#modelGuide{padding:12px}#clockChoices{grid-template-columns:repeat(2,minmax(0,1fr))}#clockChoices strong{font-size:17px}#clockChoices small{font-size:12px}#clockChoices button{padding:6px}#chooseClock svg{width:17px}}
 @media print{#modelGuide[open]{max-height:none;overflow:visible;width:100%;padding:0}#modelGuide .clockPlate{print-color-adjust:exact}#modelGuide h3{break-after:avoid}}
+#customDial>div{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:6px;align-items:center;margin:9px 0}
+#customDial label{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,42%);gap:8px;align-items:center}
+#customDial :is(input,select){min-width:0;width:100%;margin:0}
+#customDial .infoBtn{position:static;transform:none;padding:0;width:32px;height:32px}
+#chooseClock{max-width:100%;white-space:normal}
+#clockChoices button{min-width:0;overflow-wrap:anywhere}
 </style></head>
 <body>
 <header><a id="brand"></a><div class="actions"><button id="help">Manual</button><button id="export" title="Descargar kit ZIP">Exportar</button></div></header>
@@ -115,7 +121,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <div class="buttons" id="adjust"><button data-step="-60">−1 min</button><button data-step="-10">−10 s</button><button data-step="-1">−1 s</button><button data-step="1">+1 s</button><button data-step="10">+10 s</button><button data-step="60">+1 min</button></div>
 <div class="buttons"><button id="center">Aproximar</button><button class="primary" id="equal">Igualar luz</button><button id="blind">Practicar</button></div>
 <hr><div class="row"><span>Hora civil indicada</span><output id="estimate"></output></div>
-<p class="hint">El ajuste de segundos es virtual. La escala física tiene divisiones de 5 min.</p>
+<p class="hint">El ajuste de segundos es virtual. La escala física tiene divisiones de <span id="engraving">5</span> min.</p>
 </section>
 <details id="placePanel" class="sunPlace"><summary>Sol y ubicación</summary>
 <label>Localidad<input id="locality" type="search" autocomplete="off" placeholder="Buscar ciudad" maxlength="64"></label>
@@ -129,6 +135,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <label><input id="autoZone" type="checkbox" style="width:auto;display:inline;vertical-align:middle"> Automático</label></div>
 <p class="hint" id="zoneNote"></p>
 <small><span id="hemi">Hemisferio norte.</span> Longitud negativa al oeste. La altitud se guarda como referencia. GeoNames · Natural Earth.</small></details>
+<details id="personal" open><summary>Personalización</summary><div id="customDial"></div></details>
 <details id="parameters" open hidden><summary>Geometría y fabricación</summary>
 <label><span id="sizeName"></span><input id="size" type="number" min="70" max="200" step="1"></label>
 <p id="measures"></p><p class="hint" id="process"></p><p class="hint">Prototipo sin validar físicamente. El kit incluye STL, escalas SVG y montaje. Soportes externos y fijaciones aparte.</p></details>
@@ -155,4 +162,4 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <p>Hora civil ≈ hora solar − ecuación del tiempo − 4 min por grado de longitud este + huso. La fecha gobierna la declinación y la corrección diaria aproximada, sin refracción. La precisión física queda pendiente de calibración.</p>
 <p>El kit incluye STL, dos máscaras SVG, escala, proyecto y montaje. Usa fotolito de alta opacidad a escala real. Se necesitan soporte ecuatorial externo, difusor, eje y ajuste fino. El visor muestra el plano ecuatorial sin inclinar y rayos esquemáticos.</p>
 <div class="buttons"><button id="print">Imprimir / PDF</button><button id="close">Cerrar</button></div></dialog>
-<script src="libra.js?v=abc7848c84fb35e5"></script><script defer src="../lessons.js?v=0120"></script></body></html>
+<script src="libra.js?v=5b14c97c7a3a47df"></script><script defer src="../lessons.js?v=0130"></script></body></html>
