@@ -29,8 +29,7 @@ h3{font-size:16px;margin:18px 0 6px}p{margin:7px 0}small,.hint{font-size:13px}a{
 #slit{position:absolute;top:0;width:2px;height:100%;background:#ffefd2;box-shadow:0 0 6px 2px #ffd06a;transform:translateX(-50%)}
 #sign{font-size:13px;color:#ffe1a3;font-variant-numeric:tabular-nums}
 #result{font-weight:600}footer{font-size:13px;color:var(--muted);text-align:center;margin:15px 0}
-#guide{width:680px;max-width:96vw}dialog::backdrop{background:#0009}
-#guide svg{display:block;width:100%;max-width:440px;margin:auto;height:auto}
+dialog::backdrop{background:#0009}
 label{display:block;font-size:14px}label input,label select{display:block;margin-top:4px}output{font-variant-numeric:tabular-nums}
 hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 @media(max-width:800px){main{display:flex;flex-direction:column;gap:0;align-items:stretch}main>div,main>aside{display:contents}#stage{height:320px}#instrument{order:1}#clock{order:2}#fabrication{order:3}details{order:4}body{padding:0 6px}section,details,#instrument{padding:12px}#view{padding:4px}.buttons{gap:4px}.buttons button{font-size:14px;padding:5px 2px}#pair div{height:68px}}
@@ -39,53 +38,37 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 [hidden]{display:none!important}
 #stage canvas.tracing{position:absolute;inset:0;pointer-events:none}
 #stage small{max-width:90%;font-size:11px}
-#chooseClock{display:flex;gap:6px;align-items:center;font:500 17px Georgia;padding:7px 10px}
-#clockList,#modelGuide{margin:auto;padding:20px;max-height:90vh;overflow:auto;width:min(760px,94vw);max-width:94vw;background:var(--panel);color:var(--ink)}
-#clockList h2,#modelGuide h2{margin:0}
-#clockChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;margin-top:16px}
-#clockChoices button{display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:10px;gap:4px}
-#clockChoices button[aria-current=true],#clockChoices button:hover{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
-#clockChoices strong{font:20px Georgia}#clockChoices small{color:var(--muted)}
-.clockPlate{display:block;width:100%;background:#10282b;border-radius:8px;margin-bottom:6px}
-#modelGuide .clockPlate{margin:20px auto 10px;max-height:185px}
-#dialReading{order:1}#parameters{order:3}#dialReading .grid{margin:6px 0 14px}
-#dialReading h2{margin:0;color:var(--gold);font:22px Georgia}
-#dialStatus{font-weight:600}#dialFact{color:var(--muted);font-size:14px}
-#dialActions{display:flex;gap:7px;flex-wrap:wrap;padding:6px}
-#dialActions button{flex:1;font-size:14px;min-width:110px}
-@media(max-width:600px){#dialActions{display:grid;grid-template-columns:1fr 1fr}#dialActions button{padding:4px 2px;min-width:0}}
-#chooseClock svg{width:37px!important;height:26px!important;stroke:currentColor}#chooseClock svg>circle:first-child{stroke:currentColor;opacity:.5}
-#chooseClock{color:var(--ink)}#chooseClock svg [fill="#ffd58d"]{fill:currentColor}
 #modelGuide li{margin:12px 0}
+.timeChart{margin:14px 0}.timeChart figcaption{font-weight:600}.timeChart svg{display:block;width:100%;height:auto;touch-action:pan-y}.timeChart .net path{stroke:var(--line);stroke-width:1}.timeChart text{font:10px system-ui;fill:var(--muted)}.timeChart polyline{fill:none;stroke:#a5672a;stroke-width:2;stroke-linejoin:round}.timeChart .cursor path{stroke:var(--muted)}.timeChart .cursor circle{fill:#a5672a;stroke:var(--panel);stroke-width:2}.timeChart output{font-size:13px;color:var(--muted)}
+#modelGuide .wide{overflow-x:auto}#modelGuide .wide table{min-width:520px;font-variant-numeric:tabular-nums}
 #dialSetting{display:flex;align-items:center;gap:8px}#dialSetting input{width:98px}
 #dialSetting input[type=range]{flex:1}
 #parameters summary{margin:0}#dialNote{font:14px/1.5 system-ui;color:var(--muted)}
-#modelGuide:modal,#clockList:modal{height:fit-content}
-@media(max-width:500px){#chooseClock{font-size:15px;gap:4px}#clockList,#modelGuide{padding:12px}#clockChoices{grid-template-columns:repeat(2,minmax(0,1fr))}#clockChoices strong{font-size:17px}#clockChoices small{font-size:12px}#clockChoices button{padding:6px}#chooseClock svg{width:17px}}
-@media print{#modelGuide[open]{max-height:none;overflow:visible;width:100%;padding:0}#modelGuide .clockPlate{print-color-adjust:exact}#modelGuide h3{break-after:avoid}}
+#dialReading{order:1}#parameters{order:3}#dialReading .grid{margin:6px 0 14px}
+#dialReading h2{margin:0;font:22px Georgia,serif}
+#dialStatus{font-weight:600}#dialFact{color:var(--muted);font-size:14px}
+#dialActions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 0 7px}
+#dialActions button{min-width:0;min-height:40px;padding:4px;font:500 14px system-ui}
+#stage small{padding:4px 9px;border-radius:8px;background:#0d1e22b8;font:600 11px/1.3 system-ui;letter-spacing:.06em}
+#stage .row{gap:6px}#stage .row button{border-radius:10px}
+@media print{#modelGuide .guideBar button{display:none}#modelGuide[open]{max-height:none;overflow:visible;width:100%;padding:0}#modelGuide .clockPlate{print-color-adjust:exact}#modelGuide h3{break-after:avoid}}
 #customDial>div{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:6px;align-items:center;margin:9px 0}
 #customDial label{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,42%);gap:8px;align-items:center}
 #customDial :is(input,select){min-width:0;width:100%;margin:0}
 #customDial .infoBtn{position:static;transform:none;padding:0;width:32px;height:32px}
-#chooseClock{max-width:100%;white-space:normal}
-#clockChoices button{min-width:0;overflow-wrap:anywhere}
 </style></head>
 <body>
 <header><a id="brand"></a><div class="actions"><button id="help">Manual</button><button id="export" title="Descargar kit ZIP">Exportar</button></div></header>
 <nav></nav><h1></h1>
-<dialog id="clockList" aria-labelledby="collectionTitle">
-<div class="row"><h2 id="collectionTitle">Relojes SunDial</h2><button id="leaveList" aria-label="Cerrar selector">×</button></div>
-<div id="clockChoices"></div></dialog>
-<dialog id="modelGuide" aria-labelledby="guideTitle"><div id="modelText"></div>
-<div class="buttons"><button id="paper">Imprimir / PDF</button><button id="leaveGuide">Cerrar</button></div></dialog>
+<dialog id="modelGuide" class="guideBook" aria-labelledby="guideTitle"><div class="guideBar"><h2 id="guideTitle"></h2><button id="paper" class="primary">Cuaderno PDF</button><button id="leaveGuide" aria-label="Cerrar manual">×</button></div><div id="modelText" class="guideText"></div></dialog>
 <main>
 <div>
 <section id="view">
-<div id="stage"><canvas aria-label="Reloj ecuatorial Libra, visor 3D"></canvas><small>Ø 80 mm · VISTA ECUATORIAL</small>
+<div id="dialActions" hidden><button id="readView" title="Cámara frente a la escala">Lectura</button><button id="mounted" aria-pressed="true" title="Mostrar soporte y orientación">Soporte</button><button id="beamView" aria-pressed="true">Rayos</button><button id="splitView" aria-pressed="false">Despiece</button></div>
+<div id="stage"><canvas aria-label="Reloj ecuatorial Libra, visor 3D"></canvas><small>LIBRA · EQUILIBRIO DE DOS VENTANAS</small>
 <p id="lack" hidden>Visor 3D no disponible. Puedes seguir usando las ventanas y descargar las plantillas.</p>
 <div class="row"><button id="plus" aria-label="Acercar">+</button><button id="minus" aria-label="Alejar">−</button><button id="pan" title="Desplazar vista" aria-label="Desplazar vista" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 12V5a1.6 1.6 0 0 1 3.2 0v5M10.7 5V3.5a1.6 1.6 0 0 1 3.2 0V10M13.9 5a1.6 1.6 0 0 1 3.2 0v6M17.1 8a1.6 1.6 0 0 1 3.2 0v6.2c0 5-2.6 7.8-7.1 7.8-3.1 0-5.3-1.6-7-4l-3.3-5.1c-1.1-1.9 1.1-3.5 2.6-1.9l2 2.2V12"/></svg></button><button id="home" aria-label="Restablecer vista" title="Restablecer vista">↺</button></div></div>
-<div id="dialActions" hidden><button id="readView">Vista de lectura</button><button id="mounted" aria-pressed="false">Instalación</button><button id="beamView" aria-pressed="true">Rayos</button><button id="splitView" aria-pressed="false">Despiece</button></div>
-<p class="hint">Arrastra para girar. En móvil empieza en horizontal y amplía con dos dedos.</p>
+<p class="hint">Arrastra para girar. Pellizca o usa la rueda para ampliar.</p>
 </section>
 <section id="clock">
 <div class="row"><h2>Simulación solar</h2><select id="speed" aria-label="Velocidad de simulación" style="width:auto"><option value="1">Tiempo real</option><option value="60">1 min/s</option><option value="300">5 min/s</option><option value="1800">30 min/s</option></select><button id="play">▶ Simular</button></div>
@@ -101,7 +84,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <aside>
 <section id="dialReading" hidden>
 <div class="row"><h2 id="familyTitle"></h2><button id="aboutClock" aria-label="Información del reloj">ⓘ</button></div>
-<div class="grid"><div><span id="scaleName">Hora solar</span><output id="indicated" class="readout"></output></div><div>Hora civil<output id="civilReading" class="readout"></output></div></div>
+<div class="grid"><div><span id="scaleName">Lectura del reloj</span><output id="indicated" class="readout"></output></div><div><span>Reloj de pulsera</span><output id="civilReading" class="readout"></output></div></div>
 <p id="dialStatus" role="status"></p><p id="dialFact"></p>
 <label id="settingName" for="setting"></label>
 <div id="dialSetting"><input id="adjustment" type="range" aria-label="Ajuste del instrumento"><input type="number" id="setting"></div>
@@ -109,7 +92,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <p id="dialNote"></p>
 </section>
 <section id="instrument">
-<div class="grid"><div>Lectura del limbo<output class="readout" id="reading"></output></div><div>Sol aparente<output class="readout" id="target"></output></div></div>
+<div class="grid"><div><span id="limbName">Lectura del limbo</span><output class="readout" id="reading"></output></div><div><span id="sunName">Sol aparente</span><output class="readout" id="target"></output></div></div>
 <div id="field"><div id="pair"><div id="left"></div><div id="right"></div></div>
 <div class="row"><span>A · IZQUIERDA</span><span>B · DERECHA</span></div>
 <div id="sight"><div id="zoneMark"></div><div id="slit"></div></div>
@@ -138,7 +121,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <details id="personal" open><summary>Personalización</summary><div id="customDial"></div></details>
 <details id="parameters" open hidden><summary>Geometría y fabricación</summary>
 <label><span id="sizeName"></span><input id="size" type="number" min="70" max="200" step="1"></label>
-<p id="measures"></p><p class="hint" id="process"></p><p class="hint">Prototipo sin validar físicamente. El kit incluye STL, escalas SVG y montaje. Soportes externos y fijaciones aparte.</p></details>
+<p id="measures"></p><p class="hint" id="process"></p><p class="hint">El kit reúne piezas STL, contornos de corte, escalas a tamaño real y un cuaderno de montaje en PDF. Diseño sin validación física. Tornillería y adhesivos aparte.</p></details>
 <details open id="fabrication"><summary>Óptica y fabricación</summary>
 <div class="grid"><label>Separación (mm)<select id="L"></select></label><label>Paso de trama (mm)<select id="p"></select></label></div>
 <p id="dims"></p><p id="limit" class="hint"></p>
@@ -147,19 +130,5 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <input id="file" type="file" accept=".json" hidden></details><p id="note" role="status"></p>
 </aside>
 </main>
-<footer><a href="../changelog.html#dial">SunDial 0.3.0</a> · SunMagic 0.13.0 · SunEngine 0.6.0</footer>
-<dialog id="guide">
-<div class="folio"><em>SunDial · 01</em><strong>Libra</strong>
-<svg viewBox="0 0 340 95" aria-label="Trama de entrada, dos campos desplazados y rendija de referencia"><defs><pattern id="grid" width="6" height="8" patternUnits="userSpaceOnUse"><rect width="3" height="8" fill="#edc489"/></pattern></defs>
-<rect x="10" y="6" width="120" height="80" fill="url(#grid)"/><path d="M142 6v80M153 45h32l-8-7m8 7-8 7M316 28v34" fill="none" stroke="#edc489" stroke-width="2"/><path fill="#edc489" d="M196 25h53v40h-53zM251 25h53v40h-53z"/></svg></div>
-<h3>Cómo leer el reloj</h3>
-<p>Con el eje polar orientado al norte celeste, gira hacia el Sol hasta centrar la rendija en la banda dorada. Observa únicamente el difusor. Nunca mires al Sol a través de las placas.</p>
-<p>Pulsa Aproximar para situarte en el minuto solar más cercano. Si A brilla más, adelanta el cabezal. Si B domina, atrásalo. Busca la misma luz en ambas. Practicar oculta el resultado hasta que pulses Comprobar.</p>
-<h3>Por qué hay varias coincidencias</h3>
-<p>Una trama de paso p proyecta líneas sobre dos campos desplazados un cuarto de paso en sentidos opuestos. El giro desplaza la imagen una distancia L · tan(ángulo). La igualdad se repite cada medio paso. Solo interesa la que coincide con la rendija centrada.</p>
-<p>El porcentaje indica (B − A) / (B + A). Las ventanas representan el brillo medio relativo. El cálculo aproxima propagación de Fresnel entre tramas ideales, disco solar uniforme y luz de 450 a 650 nm. Se omiten dispersión del difusor, reflejos, bordes y luz ambiente. Fuera de ±1,5 mm se interrumpe el cálculo.</p>
-<h3>Hora y construcción</h3>
-<p>Hora civil ≈ hora solar − ecuación del tiempo − 4 min por grado de longitud este + huso. La fecha gobierna la declinación y la corrección diaria aproximada, sin refracción. La precisión física queda pendiente de calibración.</p>
-<p>El kit incluye STL, dos máscaras SVG, escala, proyecto y montaje. Usa fotolito de alta opacidad a escala real. Se necesitan soporte ecuatorial externo, difusor, eje y ajuste fino. El visor muestra el plano ecuatorial sin inclinar y rayos esquemáticos.</p>
-<div class="buttons"><button id="print">Imprimir / PDF</button><button id="close">Cerrar</button></div></dialog>
-<script src="libra.js?v=b3fc89cfe5b753a1"></script><script defer src="../lessons.js?v=0130"></script></body></html>
+<footer><a href="../changelog.html#dial">SunDial 0.4.0</a> · SunMagic 0.14.0 · SunEngine 0.6.0</footer>
+<script src="libra.js?v=eb0b0f6b106ba6f5"></script><script defer src="../lessons.js?v=0140"></script></body></html>
