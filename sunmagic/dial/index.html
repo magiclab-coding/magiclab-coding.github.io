@@ -50,11 +50,16 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 #dialActions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 0 7px}
 #dialActions button{min-width:0;min-height:40px;padding:4px;font:500 14px system-ui}
 #stage small{padding:4px 9px;border-radius:8px;background:#0d1e22b8;font:600 11px/1.3 system-ui;letter-spacing:.06em}
+#stage.reading small{display:none}
 #stage .row{gap:6px}#stage .row button{border-radius:10px}
 @media print{#modelGuide .guideBar button{display:none}#modelGuide[open]{max-height:none;overflow:visible;width:100%;padding:0}#modelGuide .clockPlate{print-color-adjust:exact}#modelGuide h3{break-after:avoid}}
 #customDial>div{margin:9px 0}
 #customDial label{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,42%);gap:8px;align-items:center}
 #customDial :is(input,select){min-width:0;width:100%;margin:0}
+#customDial>#ownDates{margin-top:16px}.ownDate{display:grid;grid-template-columns:62px 82px minmax(0,1fr) 40px;gap:6px;margin-top:8px}.ownDate small{grid-column:1/-1;color:var(--muted)}
+.addDates{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.addDates button{font-size:14px;min-height:36px;padding:5px 10px}
+#travel>*,#wallBox>*{margin:10px 0 0}#travel ol{padding-left:20px}#travel li{margin:6px 0}#travel .now{display:flex;justify-content:space-between;align-items:baseline;gap:10px}#travel .now output{font:600 22px ui-monospace,monospace}
+#wallBox{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 14px;align-items:center}#wallBox svg{width:132px;height:132px;margin:0}#wallBox .full{grid-column:1/-1}#wallBox p{font-size:14px}
 </style></head>
 <body>
 <header><a id="brand"></a><div class="actions"><button id="help">Manual</button><button id="export" title="Descargar kit ZIP">Exportar</button></div></header>
@@ -117,6 +122,8 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <label><input id="autoZone" type="checkbox" style="width:auto;display:inline;vertical-align:middle"> Automático</label></div>
 <p class="hint" id="zoneNote"></p>
 <small><span id="hemi">Hemisferio norte.</span> Longitud negativa al oeste. La altitud se guarda como referencia. GeoNames · Natural Earth.</small></details>
+<details id="travelPanel"><summary>Usarlo en otro lugar</summary><div id="travel"></div></details>
+<details id="wallPanel" hidden><summary>Orientación de la pared</summary><div id="wallBox"></div></details>
 <details id="personal" open><summary>Personalización</summary><div id="customDial"></div></details>
 <details id="parameters" open hidden><summary>Geometría y fabricación</summary>
 <label><span id="sizeName"></span><input id="size" type="number" min="70" max="200" step="1"></label>
@@ -127,5 +134,5 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 </details><details id="project"></details><button id="reset" hidden></button><p id="note" role="status"></p>
 </aside>
 </main>
-<footer><a href="../changelog.html#dial">SunDial 0.4.1</a> · SunMagic 0.14.2 · SunEngine 0.6.0</footer>
-<script src="libra.js?v=17b0e0bf80a4c012"></script><script defer src="../lessons.js?v=0141"></script></body></html>
+<footer><a href="../changelog.html#dial">SunDial 0.5.0</a> · SunMagic 0.15.0 · SunEngine 0.6.0</footer>
+<script src="libra.js?v=a20a338b7c086139"></script><script defer src="../lessons.js?v=0150"></script></body></html>
