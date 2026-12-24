@@ -52,10 +52,9 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 #stage small{padding:4px 9px;border-radius:8px;background:#0d1e22b8;font:600 11px/1.3 system-ui;letter-spacing:.06em}
 #stage .row{gap:6px}#stage .row button{border-radius:10px}
 @media print{#modelGuide .guideBar button{display:none}#modelGuide[open]{max-height:none;overflow:visible;width:100%;padding:0}#modelGuide .clockPlate{print-color-adjust:exact}#modelGuide h3{break-after:avoid}}
-#customDial>div{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:6px;align-items:center;margin:9px 0}
+#customDial>div{margin:9px 0}
 #customDial label{display:grid;grid-template-columns:minmax(0,1fr) minmax(84px,42%);gap:8px;align-items:center}
 #customDial :is(input,select){min-width:0;width:100%;margin:0}
-#customDial .infoBtn{position:static;transform:none;padding:0;width:32px;height:32px}
 </style></head>
 <body>
 <header><a id="brand"></a><div class="actions"><button id="help">Manual</button><button id="export" title="Descargar kit ZIP">Exportar</button></div></header>
@@ -83,7 +82,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 </div>
 <aside>
 <section id="dialReading" hidden>
-<div class="row"><h2 id="familyTitle"></h2><button id="aboutClock" aria-label="Información del reloj">ⓘ</button></div>
+<div class="row"><h2 id="familyTitle"></h2><span id="aboutClock"></span></div>
 <div class="grid"><div><span id="scaleName">Lectura del reloj</span><output id="indicated" class="readout"></output></div><div><span>Reloj de pulsera</span><output id="civilReading" class="readout"></output></div></div>
 <p id="dialStatus" role="status"></p><p id="dialFact"></p>
 <label id="settingName" for="setting"></label>
@@ -125,10 +124,8 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <details open id="fabrication"><summary>Óptica y fabricación</summary>
 <div class="grid"><label>Separación (mm)<select id="L"></select></label><label>Paso de trama (mm)<select id="p"></select></label></div>
 <p id="dims"></p><p id="limit" class="hint"></p>
-</details><details id="project"><summary>Archivo de proyecto</summary>
-<div class="buttons"><button id="save">Guardar</button><button id="open">Abrir</button><button id="reset">Restablecer</button></div>
-<input id="file" type="file" accept=".json" hidden></details><p id="note" role="status"></p>
+</details><details id="project"></details><button id="reset" hidden></button><p id="note" role="status"></p>
 </aside>
 </main>
-<footer><a href="../changelog.html#dial">SunDial 0.4.0</a> · SunMagic 0.14.0 · SunEngine 0.6.0</footer>
-<script src="libra.js?v=eb0b0f6b106ba6f5"></script><script defer src="../lessons.js?v=0140"></script></body></html>
+<footer><a href="../changelog.html#dial">SunDial 0.4.1</a> · SunMagic 0.14.1 · SunEngine 0.6.0</footer>
+<script src="libra.js?v=5dcc3aac8ceda7ec"></script><script defer src="../lessons.js?v=0141"></script></body></html>
