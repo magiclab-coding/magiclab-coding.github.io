@@ -1,14 +1,14 @@
 {
-  "magic": "0.16.0",
-  "dial": "0.6.0",
-  "digital": "0.11.0",
+  "magic": "0.17.0",
+  "dial": "0.7.0",
+  "digital": "0.12.0",
   "video": "0.8.0",
   "picture": "0.8.0",
   "poem": "0.8.0",
   "calendar": "0.8.0",
-  "ring": "0.9.1",
+  "ring": "0.10.0",
   "engine": "0.6.0",
   "custom": "0.8.0",
-  "planar": "0.12.0",
-  "shadow": "0.4.1"
+  "planar": "0.13.0",
+  "shadow": "0.5.0"
 }
