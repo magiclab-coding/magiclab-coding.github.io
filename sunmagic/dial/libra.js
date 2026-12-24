@@ -4058,6 +4058,7 @@ body #axes summary{position:sticky;top:-6px;z-index:1;background:var(--panel);pa
 body #axes .axisActions{display:flex;gap:4px;margin:4px 0;flex-wrap:wrap}
 body #axes .axisActions button{flex:1;min-width:0;min-height:34px;padding:4px;font-size:13px;white-space:normal}
 body #axes svg{width:136px;height:62px;margin:0 auto;overflow:hidden}
+body #axes button.infoBtn svg{width:20px;height:20px;margin:0}
 body #axes,body details#axes[open]{position:static;box-sizing:border-box;width:100%;max-width:none;max-height:none;overflow:visible;border:1px solid var(--line);margin:6px 0;box-shadow:none;background:var(--panel)}
 body details#axes summary{position:static}
 body #axes .axisActions{justify-content:center;margin:5px auto;max-width:380px}
