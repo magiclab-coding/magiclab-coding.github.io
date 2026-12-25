@@ -42,7 +42,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 .timeChart{margin:14px 0}.timeChart figcaption{font-weight:600}.timeChart svg{display:block;width:100%;height:auto;touch-action:pan-y}.timeChart .net path{stroke:var(--line);stroke-width:1}.timeChart text{font:10px system-ui;fill:var(--muted)}.timeChart polyline{fill:none;stroke:#a5672a;stroke-width:2;stroke-linejoin:round}.timeChart .marks circle{fill:#a5672a}.timeChart .cursor path{stroke:var(--muted)}.timeChart .cursor circle{fill:#a5672a;stroke:var(--panel);stroke-width:2}.timeChart output{font-size:13px;color:var(--muted)}
 #modelGuide .wide{overflow-x:auto}#modelGuide .wide table{min-width:520px;font-variant-numeric:tabular-nums}
 #dialSetting{display:flex;align-items:center;gap:8px}#dialSetting input{width:98px}
-#dialSetting input[type=range]{flex:1}
+#dialSetting input[type=range]{flex:1}#wallPick{margin:0 0 12px;font-size:14px}#wallPick .buttons{margin-top:4px}
 #parameters summary{margin:0}#dialNote{font:14px/1.5 system-ui;color:var(--muted)}
 #dialReading{order:1}#parameters{order:3}#dialReading .grid{margin:6px 0 14px}
 #clock>.row:first-child{flex-wrap:nowrap}#clock>.row:first-child h2{flex:1;min-width:0}@media(max-width:520px){#clock>.row:first-child{flex-wrap:wrap}#clock>.row:first-child h2{flex:1 0 100%}#clock>.row:first-child :is(select,button:not(.infoBtn)){flex:1}}
@@ -91,6 +91,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <div class="row"><h2 id="familyTitle"></h2><span id="aboutClock"></span></div>
 <div class="grid"><div><span id="scaleName">Lectura del reloj</span><output id="indicated" class="readout"></output></div><div><span>Reloj de pulsera</span><output id="civilReading" class="readout"></output></div></div>
 <p id="dialStatus" role="status"></p><p id="dialFact"></p>
+<div id="wallPick" hidden><span id="wallPickName">La pared mira al</span><div class="buttons" role="group" aria-labelledby="wallPickName"></div></div>
 <label id="settingName" for="setting"></label>
 <div id="dialSetting"><input id="adjustment" type="range" aria-label="Ajuste del instrumento"><input type="number" id="setting"></div>
 <button id="today" class="primary">Ajustar para hoy</button>
@@ -135,5 +136,5 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 </details><details id="project"></details><button id="reset" hidden></button><p id="note" role="status"></p>
 </aside>
 </main>
-<footer><a href="../changelog.html#dial">SunDial 0.8.0</a> · SunMagic 0.18.0 · SunEngine 0.6.0</footer>
-<script src="libra.js?v=104a6ea8fe237e21"></script><script defer src="../lessons.js?v=0180"></script></body></html>
+<footer><a href="../changelog.html#dial">SunDial 0.9.0</a> · SunMagic 0.19.0 · SunEngine 0.6.0</footer>
+<script src="libra.js?v=bf6741406904f289"></script><script defer src="../lessons.js?v=0190"></script></body></html>
