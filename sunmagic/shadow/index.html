@@ -137,7 +137,7 @@
       align-items: center;
     }
     #score {
-      font: clamp(26px, 3vw, 42px) Georgia;
+      font: 500 clamp(24px, 2.3vw, 32px)/1.2 system-ui, sans-serif;
       display: block;
       color: var(--gold);
     }
@@ -249,10 +249,10 @@
     @media(min-width:961px){.workspace.adjust,main.adjust{display:grid!important;grid-template-columns:minmax(0,1fr) 18px var(--side,380px)!important;gap:0!important}.adjust>aside{min-width:0}.adjust.fold{--side:0px!important}.fold>aside{display:none}.splitter{grid-column:2;grid-row:1;cursor:col-resize;min-height:240px;display:grid;place-items:center;touch-action:none;background:linear-gradient(90deg,transparent 46%,var(--line) 46% 54%,transparent 54%)}.splitter button{min-width:18px!important;width:18px;padding:0!important;height:48px}}
 .sizer{cursor:row-resize;height:17px;text-align:center;line-height:13px;color:var(--gold);touch-action:none}
 .splitter:hover,.sizer:hover{background:#cf9e5344}
-    @media(max-width:960px){main{grid-template-columns:100%}#stage{position:static}.splitter{display:none}}
+    @media(max-width:960px){main{grid-template-columns:100%;gap:12px}#stage{position:static}.splitter{display:none}}
     body.museum main.adjust{display:block!important}
     body.museum main.adjust :is(.splitter,.sizer){display:none!important}
-    body.museum #stage{position:fixed!important;inset:0;z-index:1000;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom);background:var(--panel)}
+    body.museum #stage{position:fixed!important;inset:0;z-index:1000;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom);background:var(--panel)}
     body.museum #stage .view{min-height:0;overflow:hidden}
     body.museum #stage #scene{height:100%!important;min-height:0!important}
     body.museum #stage .tabs{flex-wrap:nowrap;overflow-x:auto;min-width:0;background:var(--panel)}
@@ -271,7 +271,7 @@
     #scene{cursor:grab}
     #scene:active{cursor:grabbing}
     .tabs{flex-wrap:wrap}
-    @media(max-width:540px){#stage .tabs:has([data-view]){grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:4px}#stage .tabs [data-view],#orbit,#museum{font-size:13px}#stage .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#stage .tabs button{min-width:0;padding-inline:2px}}
+    @media(max-width:540px){#stage .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}#stage .tabs button{min-width:0;padding-inline:2px}}
   #working{position:fixed;inset:auto 0 24px;margin:auto;width:min(425px,94vw);padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:inherit}
     #working::backdrop{background:#07191933}
     #working time{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--gold)}
@@ -301,7 +301,7 @@
     <main>
       <div id="stage">
         <div class="tabs">
-          <button data-view="scene">Escena</button
+          <button data-view="scene" aria-pressed="true">Escena</button
           ><button data-view="shadow">Sombra</button
           ><button data-view="source" title="Mirar desde la fuente de luz">Luz</button
           ><button data-view="piece">Detalle</button
@@ -446,7 +446,7 @@
                 max="1439"
                 id="minute"
                 aria-label="Minuto solar"
-              /><button id="run">Simular</button>
+              /><button id="run" class="primary">▶ Simular</button>
             </div>
             <small id="origin"></small>
           </div>
@@ -511,14 +511,14 @@
       </aside>
     </main>
     <footer>
-      <a href="../changelog.html#shadow">SunShadow 0.5.1</a>　·　SunMagic
-      0.21.0　·　SunEngine 0.7.0
+      <a href="../changelog.html#shadow">SunShadow 0.5.2</a>　·　SunMagic
+      0.22.0　·　SunEngine 0.7.0
     </footer>
     <dialog id="guide" class="guideBook" aria-labelledby="guideTitle">
       <div class="guideBar"><h2 id="guideTitle">SunShadow · Manual</h2><button id="pdf" class="primary">Cuaderno PDF</button><button class="close" aria-label="Cerrar manual">×</button></div>
       <div id="instructions" class="guideText"></div>
     </dialog>
-    <script type="module" src="./app.js?v=040"></script>
-    <script defer src="../lessons.js?v=0210"></script>
+    <script type="module" src="./app.js?v=0220"></script>
+    <script defer src="../lessons.js?v=0220"></script>
   </body>
 </html>
