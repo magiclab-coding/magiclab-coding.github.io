@@ -104,8 +104,10 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <div class="row"><span id="alt"></span><span id="dec"></span></div>
 <p class="hint" id="eot"></p>
 </section>
+<p id="note" role="status"></p>
 </div>
 <aside>
+<div data-section="lectura" data-title="Lectura">
 <section id="dialReading" hidden>
 <div class="row"><h2 id="familyTitle"></h2><span id="aboutClock"></span></div>
 <div class="grid"><div><span id="scaleName">Lectura del reloj</span><output id="indicated" class="readout"></output></div><div><span>Reloj de pulsera</span><output id="civilReading" class="readout"></output></div></div>
@@ -130,6 +132,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <hr><div class="row"><span>Hora civil indicada</span><output id="estimate"></output></div>
 <p class="hint">El ajuste de segundos es virtual. La escala física tiene divisiones de <span id="engraving">5</span> min.</p>
 </section>
+</div>
 <details id="placePanel" class="sunPlace"><summary>Sol y ubicación</summary>
 <label>Localidad<input id="locality" type="search" autocomplete="off" placeholder="Buscar ciudad" maxlength="64"></label>
 <div id="matches"></div><div id="atlas"></div>
@@ -151,8 +154,8 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <details open id="fabrication"><summary>Óptica y fabricación</summary>
 <div class="grid"><label>Separación (mm)<select id="L"></select></label><label>Paso de trama (mm)<select id="p"></select></label></div>
 <p id="dims"></p><p id="limit" class="hint"></p>
-</details><details id="project"></details><button id="reset" hidden></button><p id="note" role="status"></p>
+</details><details id="project"></details><button id="reset" hidden></button>
 </aside>
 </main>
-<footer><a href="../changelog.html#dial">SunDial 0.14.0</a> · SunMagic 0.24.0 · SunEngine 0.9.0</footer>
-<script src="libra.js?v=8fed8aabf202d6b7"></script><script defer src="../lessons.js?v=0240"></script></body></html>
+<footer><a href="../changelog.html#dial">SunDial 0.15.0</a> · SunMagic 0.25.0 · SunEngine 0.9.0</footer>
+<script src="libra.js?v=08378de49e809bb7"></script><script defer src="../lessons.js?v=0250"></script></body></html>
