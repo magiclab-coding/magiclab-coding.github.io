@@ -188,15 +188,6 @@
     .close {
       float: right;
     }
-    body.museum :is(aside, #compare, h1, header, nav, footer) {
-      display: none !important;
-    }
-    body.museum main {
-      display: block;
-    }
-    body.museum #scene {
-      height: 80vh;
-    }
     @media (max-width: 850px) {
       main {
         grid-template-columns: 100%;
@@ -241,15 +232,6 @@
 .sizer{cursor:row-resize;height:17px;text-align:center;line-height:13px;color:var(--gold);touch-action:none}
 .splitter:hover,.sizer:hover{background:#cf9e5344}
     @media(max-width:960px){main{grid-template-columns:100%;gap:12px}#stage{position:static}.splitter{display:none}}
-    body.museum main.adjust{display:block!important}
-    body.museum main.adjust :is(.splitter,.sizer){display:none!important}
-    body.museum #stage{position:fixed!important;inset:0;z-index:1000;display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom);background:var(--panel)}
-    body.museum #stage .view{min-height:0;overflow:hidden}
-    body.museum #stage #scene{height:100%!important;min-height:0!important}
-    body.museum #stage .tabs{flex-wrap:nowrap;overflow-x:auto;min-width:0;background:var(--panel)}
-    body.museum #stage .tabs>*{flex:none}
-    body.museum #stage .view+.tabs,body.museum #stage .tabs:has(#undo){padding-right:clamp(150px,16vw,220px)}
-    body.museum{overflow:hidden}
     summary{position:relative;padding-right:42px}
     #tools3d #pan{display:grid;place-items:center;padding:0}
     #pan svg{display:block}
@@ -296,7 +278,7 @@
           ><button data-view="shadow">Sombra</button
           ><button data-view="source" title="Mirar desde la fuente de luz">Luz</button
           ><button data-view="piece">Detalle</button
-          ><button id="orbit">Órbita</button><button id="museum">Museo</button>
+          ><button id="orbit">Órbita</button>
         </div>
         <div class="view">
           <canvas id="scene" aria-label="Escultura 3D y receptor"></canvas>
@@ -501,14 +483,14 @@
       </aside>
     </main>
     <footer>
-      <a href="../changelog.html#shadow">SunShadow 0.9.0</a>　·　SunMagic
-      0.29.0　·　SunEngine 0.11.0
+      <a href="../changelog.html#shadow">SunShadow 0.10.0</a>　·　SunMagic
+      0.30.0　·　SunEngine 0.11.0
     </footer>
     <dialog id="guide" class="guideBook" aria-labelledby="guideTitle">
       <div class="guideBar"><h2 id="guideTitle">SunShadow · Manual</h2><button id="pdf" class="primary">Cuaderno PDF</button><button class="close" aria-label="Cerrar manual">×</button></div>
       <div id="instructions" class="guideText"></div>
     </dialog>
-    <script type="module" src="./app.js?v=0290"></script>
-    <script defer src="../lessons.js?v=0290"></script>
+    <script type="module" src="./app.js?v=0300"></script>
+    <script defer src="../lessons.js?v=0300"></script>
   </body>
 </html>
