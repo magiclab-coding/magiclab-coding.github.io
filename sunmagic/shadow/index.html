@@ -260,47 +260,47 @@
     <header>
       <a id="brand"></a>
       <div class="actions">
-        <button id="help"></button><button id="export">Exportar</button>
+        <button id="help"></button><button id="export" data-tx="exportar"></button>
       </div>
     </header>
     <nav></nav>
     <h1></h1>
     <dialog id="working" aria-labelledby="task">
       <div class="row"><strong role="status" id="task"></strong><time id="elapsed"></time></div>
-      <progress aria-label="Progreso" id="progress"></progress>
-      <button id="cancel">Cancelar</button>
+      <progress data-tx-label="progreso" id="progress"></progress>
+      <button id="cancel" data-tx="cancelar"></button>
     </dialog>
     
     <main>
       <div id="stage">
         <div class="tabs">
-          <button data-view="scene" aria-pressed="true">Escena</button
-          ><button data-view="shadow">Sombra</button
-          ><button data-view="source" title="Mirar desde la fuente de luz">Luz</button
-          ><button data-view="piece">Detalle</button
-          ><button id="orbit">Órbita</button>
+          <button data-view="scene" aria-pressed="true" data-tx="escena"></button
+          ><button data-view="shadow" data-tx="sombra"></button
+          ><button data-view="source" data-tx-title="mirar-desde-la-fuente-de" data-tx="luz-2"></button
+          ><button data-view="piece" data-tx="detalle"></button
+          ><button id="orbit" data-tx="orbita"></button>
         </div>
         <div class="view">
-          <canvas id="scene" aria-label="Escultura 3D y receptor"></canvas>
+          <canvas id="scene" data-tx-label="escultura-3d-y-receptor"></canvas>
           <div id="tools3d">
-            <button id="plus" aria-label="Acercar">+</button
-            ><button id="minus" aria-label="Alejar">−</button
+            <button id="plus" data-tx-label="acercar">+</button
+            ><button id="minus" data-tx-label="alejar">−</button
             ><button
               id="pan"
-              title="Desplazar cámara"
-              aria-label="Desplazar cámara"
+              data-tx-title="desplazar-camara"
+              data-tx-label="desplazar-camara"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 12V5a1.5 1.5 0 013 0v6-8a1.5 1.5 0 013 0v8-6a1.5 1.5 0 013 0v7-4a1.5 1.5 0 013 0v8q0 6-7 6-4 0-6-4l-4-7q1-3 5 1Z"/></svg></button
-            ><button id="home" aria-label="Restablecer vista">↺</button>
+            ><button id="home" data-tx-label="restablecer-vista">↺</button>
           </div>
           <div id="status" role="status"></div>
         </div>
         <div class="tabs">
-          <select id="axis" aria-label="Eje de manipulación"><option value="auto">Libre</option><option>X</option><option>Y</option><option>Z</option></select>
-          <button id="all" title="Girar o trasladar todas las piezas alrededor de su centro común">Conjunto</button><button id="drag">Trasladar</button
-          ><button id="mark">Resaltar sombra</button
-          ><button id="fade">Aislar</button><button id="rays">Rayos</button
-          ><button id="play" title="Recuperar la posición y el giro de las piezas">Solución</button><button id="undo">Deshacer</button>
+          <select id="axis" data-tx-label="eje-de-manipulacion"><option value="auto" data-tx="libre"></option><option>X</option><option>Y</option><option>Z</option></select>
+          <button id="all" data-tx-title="girar-o-trasladar-todas-las" data-tx="conjunto"></button><button id="drag" data-tx="trasladar"></button
+          ><button id="mark" data-tx="resaltar-sombra"></button
+          ><button id="fade" data-tx="aislar"></button><button id="rays" data-tx="rayos"></button
+          ><button id="play" data-tx-title="recuperar-la-posicion-y-el" data-tx="solucion"></button><button id="undo" data-tx="deshacer"></button>
         </div>
         <div id="compare">
           <figure>
@@ -308,108 +308,108 @@
               id="mask"
               width="768"
               height="768"
-              aria-label="Editar objetivo"
+              data-tx-label="editar-objetivo"
             ></canvas>
-            <figcaption>Objetivo ✎</figcaption>
+            <figcaption data-tx="objetivo"></figcaption>
           </figure>
           <figure>
             <canvas id="actual" width="512" height="512"></canvas>
-            <figcaption>Proyección</figcaption>
+            <figcaption data-tx="proyeccion"></figcaption>
           </figure>
           <figure>
             <canvas id="diff" width="512" height="512"></canvas>
-            <figcaption>Diferencia</figcaption>
+            <figcaption data-tx="diferencia"></figcaption>
           </figure>
           <div>
             <output id="score"></output
             ><small
-              >Coincidencia<br /><span style="color: #e57957">●</span>
-              Falta<br /><span style="color: #539edb">●</span> Sobra</small
+              ><span data-tx="coincidencia"></span><br /><span style="color: #e57957">●</span>
+              <span data-tx="falta"></span><br /><span style="color: #539edb">●</span>
+              <span data-tx="sobra"></span></small
             >
           </div>
         </div>
       </div>
       <aside>
         <details data-section="silueta" open>
-          <summary>Silueta y composición</summary>
+          <summary data-tx="silueta-y-composicion"></summary>
           <div class="box">
             <div id="pair">
-              <label>Proyecciones<select id="views"><option>2</option><option>3</option><option>4</option></select></label>
+              <label><span data-tx="proyecciones"></span><select id="views"><option>2</option><option>3</option><option>4</option></select></label>
               <div class="row">
               <button id="first">A</button><button id="second">B</button
               ><button id="third">C</button><button id="fourth">D</button>
-              </div><button id="alternate">Alternar</button>
+              </div><button id="alternate" data-tx="alternar"></button>
             </div>
             <div class="row">
               <label class="upload"
-                >↑ Cargar imagen<input
+                ><span data-tx="cargar-imagen"></span><input
                   type="file"
                   id="upload"
                   accept="image/*"
                   hidden /></label
-              ><button id="invert">Invertir</button>
+              ><button id="invert" data-tx="invertir"></button>
             </div>
             <div class="row">
-              <label>Galería<select id="sample"></select></label
-              ><label>Resolución<select id="n"></select></label>
+              <label><span data-tx="galeria"></span><select id="sample"></select></label
+              ><label><span data-tx="resolucion"></span><select id="n"></select></label>
             </div>
             <div class="row">
-              <label>Geometría<select id="form"></select></label
+              <label><span data-tx="geometria"></span><select id="form"></select></label
               ><label
-                >Divisiones<input id="count" type="number" min="1" max="12"
+                ><span data-tx="divisiones"></span><input id="count" type="number" min="1" max="12"
               /></label>
             </div>
-            <label>Holgura mínima entre piezas · mm<input id="gap" type="number" min=".5" max="40" step=".5"></label>
+            <label><span data-tx="holgura-minima-entre-piezas-mm"></span><input id="gap" type="number" min=".5" max="40" step=".5"></label>
             <div class="row">
               <label
-                >Ancho · mm<input
+                ><span data-tx="ancho-mm"></span><input
                   id="size"
                   type="number"
                   min="32"
                   max="120" /></label
               ><label
-                 title="Espesor base del volumen. El espesor final varía con la curvatura.">Espesor · mm<input
+                 data-tx-title="espesor-base-del-volumen-el"><span data-tx="espesor-mm"></span><input
                   id="wall"
                   type="number"
                   min="0.5"
                   max="12"
                   step=".5" /></label
               ><label
-                >Relieve · mm<input id="relief" type="number" min="0" max="16"
+                ><span data-tx="relieve-mm"></span><input id="relief" type="number" min="0" max="16"
               /></label>
             </div>
             <small id="tip"></small>
             <div class="row">
-              <button id="generate" class="primary">Generar piezas</button
-              ><button id="best">Optimizar</button>
+              <button id="generate" class="primary" data-tx="generar-piezas"></button
+              ><button id="best" data-tx="optimizar"></button>
             </div>
           </div>
         </details>
         <details data-section="luz" open>
-          <summary>Luz y receptor</summary>
+          <summary data-tx="luz-y-receptor"></summary>
           <div class="box">
             <div class="row">
               <label id="lampLabel"
-                >Iluminación<select id="kind"></select></label
+                ><span data-tx="iluminacion"></span><select id="kind"></select></label
               ><label
-                >Plano · °<input id="tilt" type="number" min="0" max="90"
+                ><span data-tx="plano"></span><input id="tilt" type="number" min="0" max="90"
               /></label>
             </div>
             <small
-              >0° pared · 90° suelo. Cambia la luz para ensayar el mismo
-              montaje.</small
+               data-tx="0-pared-90-suelo-cambia"></small
             >
             <div class="row" id="beam"></div>
             <div class="row" id="sun">
-              <label>Fecha<input id="date" type="date" /></label
+              <label><span data-tx="fecha"></span><input id="date" type="date" /></label
               ><label
-                >Latitud<input
+                ><span data-tx="latitud"></span><input
                   type="number"
                   id="lat"
                   step=".01"
                   min="-90"
                   max="90" /></label
-              ><label>Hora solar<input id="time" type="time" /></label>
+              ><label><span data-tx="hora-solar"></span><input id="time" type="time" /></label>
             </div>
             <div id="day" class="row">
               <input
@@ -417,46 +417,46 @@
                 min="0"
                 max="1439"
                 id="minute"
-                aria-label="Minuto solar"
-              /><button id="run" class="primary">▶ Simular</button>
+                data-tx-label="minuto-solar"
+              /><button id="run" class="primary" data-tx="simular"></button>
             </div>
             <small id="origin"></small>
           </div>
         </details>
         <details id="parts">
-          <summary>Piezas y orientación</summary>
+          <summary data-tx="piezas-y-orientacion"></summary>
           <div class="box">
-            <select id="piece" aria-label="Pieza activa"></select>
+            <select id="piece" data-tx-label="pieza-activa"></select>
             <small id="scope"></small><div id="coords"></div>
             <div class="row">
-              <button id="fit">Buscar orientación</button
+              <button id="fit" data-tx="buscar-orientacion"></button
               >
             </div>
             <div class="row">
-              <select id="solid" aria-label="Objeto común"></select
-              ><button id="add">+ Añadir</button
+              <select id="solid" data-tx-label="objeto-comun"></select
+              ><button id="add" data-tx="anadir"></button
               ><label class="upload"
                 >↑ STL<input type="file" accept=".stl" id="stl" hidden
               /></label>
             </div>
-            <button id="remove">Retirar pieza</button
+            <button id="remove" data-tx="retirar-pieza"></button
             ><small id="properties"></small>
             <fieldset id="join">
-              <legend>Fusionar piezas</legend>
+              <legend data-tx="fusionar-piezas"></legend>
               <div id="fuseList"></div>
-              <small>Superponer lleva las piezas marcadas sobre la primera siguiendo la luz. Después puedes ajustarlas a mano. Fusionar las convierte en un solo cuerpo.</small>
-              <small id="freeWarning">La suspensión pasará a Libre. Se conservan las perforaciones, sin garantía de equilibrio.</small>
-              <div class="row"><button id="overlay">Superponer</button><button id="fuse">Fusionar</button></div>
+              <small data-tx="superponer-lleva-las-piezas-marcadas"></small>
+              <small id="freeWarning" data-tx="la-suspension-pasara-a-libre"></small>
+              <div class="row"><button id="overlay" data-tx="superponer"></button><button id="fuse" data-tx="fusionar"></button></div>
             </fieldset>
           </div>
         </details>
         <details data-section="montaje">
-          <summary>Montaje y tolerancias</summary>
+          <summary data-tx="montaje-y-tolerancias"></summary>
           <div class="box">
             <div class="row">
-              <label>Conjunto<select id="mount"></select></label
+              <label><span data-tx="conjunto"></span><select id="mount"></select></label
               ><label
-                >Ø varilla · mm<input
+                ><span data-tx="o-varilla-mm"></span><input
                   id="rod"
                   type="number"
                   min=".4"
@@ -465,17 +465,17 @@
               /></label>
             </div>
             <fieldset id="hanging" hidden>
-              <legend>Giro libre · 360°</legend>
-              <label>Taladro<select id="bore"><option>Ciego</option><option>Pasante</option><option>Piloto para hembrilla</option></select></label>
+              <legend data-tx="giro-libre-360"></legend>
+              <label><span data-tx="taladro"></span><select id="bore"><option value="Ciego" data-tx="ciego"></option><option value="Pasante" data-tx="pasante"></option><option value="Piloto para hembrilla" data-tx="piloto-para-hembrilla"></option></select></label>
               <div class="row"><label>Ø · mm<input id="diameter" type="number" min=".3" max="15" step=".1"></label>
-              <label>Fondo · mm<input id="depth" type="number" min=".5" max="50" step=".1"></label>
+              <label><span data-tx="fondo-mm"></span><input id="depth" type="number" min=".5" max="50" step=".1"></label>
               </div>
-              <small>Material homogéneo. El piloto requiere roscado posterior. Comprueba el diámetro del hilo. Con foco puntual, deja espacio para el giro. Se recalcula el conjunto al generar.</small>
-              <button id="suspend">Generar y perforar</button><output id="clearance"></output>
+              <small data-tx="material-homogeneo-el-piloto-requiere"></small>
+              <button id="suspend" data-tx="generar-y-perforar"></button><output id="clearance"></output>
             </fieldset>
-            <label>Pieza activa<select id="specific"></select></label
+            <label><span data-tx="pieza-activa"></span><select id="specific"></select></label
             ><small id="anchor"></small
-            ><button id="test">Ensayar ±1 mm y ±1°</button
+            ><button id="test" data-tx="ensayar-1-mm-y-1"></button
             ><output id="result"></output>
           </div>
         </details>
@@ -483,14 +483,14 @@
       </aside>
     </main>
     <footer>
-      <a href="../changelog.html#shadow">SunShadow 0.11.0</a>　·　SunMagic
-      0.31.0　·　SunEngine 0.11.0
+      <a href="../changelog.html#shadow">SunShadow 0.12.0</a>　·　SunMagic
+      0.32.0　·　SunEngine 0.12.0
     </footer>
     <dialog id="guide" class="guideBook" aria-labelledby="guideTitle">
-      <div class="guideBar"><h2 id="guideTitle">SunShadow · Manual</h2><button id="pdf" class="primary">Cuaderno PDF</button><button class="close" aria-label="Cerrar manual">×</button></div>
+      <div class="guideBar"><h2 id="guideTitle" data-tx="sunshadow-manual"></h2><button id="pdf" class="primary" data-tx="cuaderno-pdf"></button><button class="close" data-tx-label="cerrar-manual">×</button></div>
       <div id="instructions" class="guideText"></div>
     </dialog>
-    <script type="module" src="./app.js?v=0310"></script>
-    <script defer src="../lessons.js?v=0310"></script>
+    <script type="module" src="./app.js?v=0320"></script>
+    <script defer src="../lessons.js?v=0320"></script>
   </body>
 </html>
