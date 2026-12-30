@@ -61,7 +61,8 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 #dialReading h2{margin:0;font:22px Georgia,serif}
 #dialStatus{font-weight:600}#dialFact{color:var(--muted);font-size:14px}
 #stage small{padding:4px 9px;border-radius:8px;background:#0d1e22b8;font:600 11px/1.3 system-ui;letter-spacing:.06em}
-#stage.reading small,#view:has(#splitView[aria-pressed=true]) #stage small{display:none}
+#stage small[hidden],#stage.reading small,#view:has(#splitView[aria-pressed=true]) #stage small{display:none}
+#stage small{top:44px}
 /* El visor acompaña al bajar por los ajustes. 68 px dejan libre la cabecera fija. */
 @media(min-width:961px){main>div:first-child{position:sticky;top:68px;align-self:start}}
 /* En ventanas bajas la columna no cabe entera: se desplaza por dentro para llegar a la simulación. */
@@ -88,7 +89,7 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 <div>
 <section id="view" class="visorCard">
 <div id="dialActions" hidden><button id="readView" title="Cámara frente a la escala">Lectura</button><button id="mounted" aria-pressed="true" title="Mostrar soporte y orientación">Soporte</button><button id="beamView" aria-pressed="true">Rayos</button><button id="splitView" aria-pressed="false">Despiece</button><button id="fold" aria-pressed="false" title="Cerrar el reloj como un libro" hidden>Plegar</button></div>
-<div id="stage"><canvas aria-label="Reloj ecuatorial Libra, visor 3D"></canvas><small>LIBRA · EQUILIBRIO DE DOS VENTANAS</small>
+<div id="stage"><canvas aria-label="Reloj ecuatorial Libra, visor 3D"></canvas><small hidden></small>
 <p id="lack" hidden>Visor 3D no disponible. Puedes seguir usando las ventanas y descargar las plantillas.</p>
 <div class="row"><button id="plus" aria-label="Acercar">+</button><button id="minus" aria-label="Alejar">−</button><button id="pan" title="Desplazar vista" aria-label="Desplazar vista" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 12V5a1.6 1.6 0 0 1 3.2 0v5M10.7 5V3.5a1.6 1.6 0 0 1 3.2 0V10M13.9 5a1.6 1.6 0 0 1 3.2 0v6M17.1 8a1.6 1.6 0 0 1 3.2 0v6.2c0 5-2.6 7.8-7.1 7.8-3.1 0-5.3-1.6-7-4l-3.3-5.1c-1.1-1.9 1.1-3.5 2.6-1.9l2 2.2V12"/></svg></button><button id="home" aria-label="Restablecer vista" title="Restablecer vista">↺</button></div></div>
 <ol id="splitKey" aria-label="Piezas del despiece" hidden></ol>
@@ -157,5 +158,5 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 </details><details id="project"></details><button id="reset" hidden></button>
 </aside>
 </main>
-<footer><a href="../changelog.html#dial">SunDial 0.15.0</a> · SunMagic 0.27.0 · SunEngine 0.10.0</footer>
-<script src="libra.js?v=caac78c72e38a688"></script><script defer src="../lessons.js?v=0270"></script></body></html>
+<footer><a href="../changelog.html#dial">SunDial 0.16.0</a> · SunMagic 0.28.0 · SunEngine 0.10.0</footer>
+<script src="libra.js?v=c7345984876d3325"></script><script defer src="../lessons.js?v=0280"></script></body></html>
