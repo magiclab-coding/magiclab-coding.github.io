@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SunDial · Libra | SunMagic</title>
+<title data-tx="sundial-libra-sunmagic"></title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;padding:0 14px 30px;max-width:1380px;font:15px/1.45 system-ui;background:#111719;color:#eee}
 button,input,select{border:1px solid var(--line);border-radius:9px;font:inherit;min-width:0;padding:7px;min-height:40px;cursor:pointer}
@@ -82,81 +82,81 @@ hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 #wallBox{display:grid;grid-template-columns:132px minmax(0,1fr);gap:4px 14px;align-items:center}#wallBox svg{width:132px;height:132px;margin:0}#wallBox .full{grid-column:1/-1}#wallBox p{font-size:14px}
 </style></head>
 <body>
-<header><a id="brand"></a><div class="actions"><button id="help">Manual</button><button id="export" title="Descargar kit ZIP">Exportar</button></div></header>
+<header><a id="brand"></a><div class="actions"><button id="help" data-tx="manual-2"></button><button id="export" data-tx-title="descargar-kit-zip" data-tx="exportar"></button></div></header>
 <nav></nav><h1></h1>
-<dialog id="modelGuide" class="guideBook" aria-labelledby="guideTitle"><div class="guideBar"><h2 id="guideTitle"></h2><button id="paper" class="primary">Cuaderno PDF</button><button id="leaveGuide" aria-label="Cerrar manual">×</button></div><div id="modelText" class="guideText"></div></dialog>
+<dialog id="modelGuide" class="guideBook" aria-labelledby="guideTitle"><div class="guideBar"><h2 id="guideTitle"></h2><button id="paper" class="primary" data-tx="cuaderno-pdf"></button><button id="leaveGuide" data-tx-label="cerrar-manual">×</button></div><div id="modelText" class="guideText"></div></dialog>
 <main>
 <div>
 <section id="view" class="visorCard">
-<div id="dialActions" hidden><button id="readView" title="Cámara frente a la escala">Lectura</button><button id="mounted" aria-pressed="true" title="Mostrar soporte y orientación">Soporte</button><button id="beamView" aria-pressed="true">Rayos</button><button id="splitView" aria-pressed="false">Despiece</button><button id="fold" aria-pressed="false" title="Cerrar el reloj como un libro" hidden>Plegar</button></div>
-<div id="stage"><canvas aria-label="Reloj ecuatorial Libra, visor 3D"></canvas><small hidden></small>
-<p id="lack" hidden>Visor 3D no disponible. Puedes seguir usando las ventanas y descargar las plantillas.</p>
-<div class="row"><button id="plus" aria-label="Acercar">+</button><button id="minus" aria-label="Alejar">−</button><button id="pan" title="Desplazar vista" aria-label="Desplazar vista" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 12V5a1.6 1.6 0 0 1 3.2 0v5M10.7 5V3.5a1.6 1.6 0 0 1 3.2 0V10M13.9 5a1.6 1.6 0 0 1 3.2 0v6M17.1 8a1.6 1.6 0 0 1 3.2 0v6.2c0 5-2.6 7.8-7.1 7.8-3.1 0-5.3-1.6-7-4l-3.3-5.1c-1.1-1.9 1.1-3.5 2.6-1.9l2 2.2V12"/></svg></button><button id="home" aria-label="Restablecer vista" title="Restablecer vista">↺</button></div></div>
-<ol id="splitKey" aria-label="Piezas del despiece" hidden></ol>
-<p class="visorHint">Arrastra para girar. Pellizca o usa Ctrl + ruleta para ampliar.</p>
+<div id="dialActions" hidden><button id="readView" data-tx-title="camara-frente-a-la-escala" data-tx="lectura"></button><button id="mounted" aria-pressed="true" data-tx-title="mostrar-soporte-y-orientacion" data-tx="soporte"></button><button id="beamView" aria-pressed="true" data-tx="rayos"></button><button id="splitView" aria-pressed="false" data-tx="despiece"></button><button id="fold" aria-pressed="false" data-tx-title="cerrar-el-reloj-como-un" hidden data-tx="plegar"></button></div>
+<div id="stage"><canvas data-tx-label="reloj-ecuatorial-libra-visor-3d"></canvas><small hidden></small>
+<p id="lack" hidden data-tx="visor-3d-no-disponible-puedes"></p>
+<div class="row"><button id="plus" data-tx-label="acercar">+</button><button id="minus" data-tx-label="alejar">−</button><button id="pan" data-tx-title="desplazar-vista" data-tx-label="desplazar-vista" aria-pressed="false"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 12V5a1.6 1.6 0 0 1 3.2 0v5M10.7 5V3.5a1.6 1.6 0 0 1 3.2 0V10M13.9 5a1.6 1.6 0 0 1 3.2 0v6M17.1 8a1.6 1.6 0 0 1 3.2 0v6.2c0 5-2.6 7.8-7.1 7.8-3.1 0-5.3-1.6-7-4l-3.3-5.1c-1.1-1.9 1.1-3.5 2.6-1.9l2 2.2V12"/></svg></button><button id="home" data-tx-label="restablecer-vista" data-tx-title="restablecer-vista">↺</button></div></div>
+<ol id="splitKey" data-tx-label="piezas-del-despiece" hidden></ol>
+<p class="visorHint" data-tx="arrastra-para-girar-pellizca-o"></p>
 </section>
 <section id="clock">
-<div class="row"><h2>Simulación solar</h2><select id="speed" aria-label="Velocidad de simulación" style="width:auto"><option value="1">Tiempo real</option><option value="60">1 min/s</option><option value="300">5 min/s</option><option value="1800">30 min/s</option></select><button id="play" class="primary">▶ Simular</button></div>
+<div class="row"><h2 data-tx="simulacion-solar"></h2><select id="speed" data-tx-label="velocidad-de-simulacion" style="width:auto"><option value="1" data-tx="tiempo-real"></option><option value="60">1 min/s</option><option value="300">5 min/s</option><option value="1800">30 min/s</option></select><button id="play" class="primary" data-tx="simular"></button></div>
 <div class="grid">
-<label>Fecha<input id="date" type="date" min="1901-01-01" max="2099-12-31"></label>
-<label>Hora civil<input id="time" type="time" step="1"></label>
+<label><span data-tx="fecha"></span><input id="date" type="date" min="1901-01-01" max="2099-12-31"></label>
+<label><span data-tx="hora-civil"></span><input id="time" type="time" step="1"></label>
 </div>
-<input id="day" type="range" min="0" max="86399" aria-label="Recorrido solar del día">
+<input id="day" type="range" min="0" max="86399" data-tx-label="recorrido-solar-del-dia">
 <div class="row"><span id="alt"></span><span id="dec"></span></div>
 <p class="hint" id="eot"></p>
 </section>
 <p id="note" role="status"></p>
 </div>
 <aside>
-<div data-section="lectura" data-title="Lectura">
+<div data-section="lectura" data-tx-name="lectura">
 <section id="dialReading" hidden>
 <div class="row"><h2 id="familyTitle"></h2><span id="aboutClock"></span></div>
-<div class="grid"><div><span id="scaleName">Lectura del reloj</span><output id="indicated" class="readout"></output></div><div><span>Reloj de pulsera</span><output id="civilReading" class="readout"></output></div></div>
+<div class="grid"><div><span id="scaleName" data-tx="lectura-del-reloj"></span><output id="indicated" class="readout"></output></div><div><span data-tx="reloj-de-pulsera"></span><output id="civilReading" class="readout"></output></div></div>
 <p id="dialStatus" role="status"></p><p id="dialFact"></p>
 <label id="settingName" for="setting"></label>
-<div id="dialSetting"><input id="adjustment" type="range" aria-label="Ajuste del instrumento"><input type="number" id="setting"></div>
-<button id="today" class="primary">Ajustar para hoy</button>
+<div id="dialSetting"><input id="adjustment" type="range" data-tx-label="ajuste-del-instrumento"><input type="number" id="setting"></div>
+<button id="today" class="primary" data-tx="ajustar-para-hoy"></button>
 <p id="dialNote"></p>
 </section>
 <section id="instrument">
-<div class="grid"><div><span id="limbName">Lectura del limbo</span><output class="readout" id="reading"></output></div><div><span id="sunName">Sol aparente</span><output class="readout" id="target"></output></div></div>
+<div class="grid"><div><span id="limbName" data-tx="lectura-del-limbo"></span><output class="readout" id="reading"></output></div><div><span id="sunName" data-tx="sol-aparente"></span><output class="readout" id="target"></output></div></div>
 <div id="field"><div id="pair"><div id="left"></div><div id="right"></div></div>
-<div class="row"><span>A · IZQUIERDA</span><span>B · DERECHA</span></div>
+<div class="row"><span data-tx="izquierda-derecha"></span><span data-tx="b-derecha"></span></div>
 <div id="sight"><div id="zoneMark"></div><div id="slit"></div></div>
-<div class="row"><span>RENDIJA AMPLIADA</span><span id="sign"></span></div></div>
+<div class="row"><span data-tx="rendija-ampliada"></span><span id="sign"></span></div></div>
 <div class="row"><span id="result" role="status"></span><output id="error"></output></div>
 <p class="hint" id="instruction"></p>
-<label for="dial" class="hint">Giro completo · 0 a 24 h</label>
-<input id="dial" type="range" min="0" max="86399" aria-label="Giro del cabezal en segundos solares">
+<label for="dial" class="hint" data-tx="giro-completo-0-a-24"></label>
+<input id="dial" type="range" min="0" max="86399" data-tx-label="giro-del-cabezal-en-segundos">
 <div class="buttons" id="adjust"><button data-step="-60">−1 min</button><button data-step="-10">−10 s</button><button data-step="-1">−1 s</button><button data-step="1">+1 s</button><button data-step="10">+10 s</button><button data-step="60">+1 min</button></div>
-<div class="buttons"><button id="center">Aproximar</button><button class="primary" id="equal">Igualar luz</button><button id="blind">Practicar</button></div>
-<hr><div class="row"><span>Hora civil indicada</span><output id="estimate"></output></div>
-<p class="hint">El ajuste de segundos es virtual. La escala física tiene divisiones de <span id="engraving">5</span> min.</p>
+<div class="buttons"><button id="center" data-tx="aproximar"></button><button class="primary" id="equal" data-tx="igualar-luz"></button><button id="blind" data-tx="practicar"></button></div>
+<hr><div class="row"><span data-tx="hora-civil-indicada"></span><output id="estimate"></output></div>
+<p class="hint"><span data-tx="el-ajuste-de-segundos-es"></span> <span id="engraving">5</span> min.</p>
 </section>
 </div>
-<details id="placePanel" class="sunPlace"><summary>Sol y ubicación</summary>
-<label>Localidad<input id="locality" type="search" autocomplete="off" placeholder="Buscar ciudad" maxlength="64"></label>
+<details id="placePanel" class="sunPlace"><summary data-tx="sol-y-ubicacion"></summary>
+<label><span data-tx="localidad"></span><input id="locality" type="search" autocomplete="off" data-tx-placeholder="buscar-ciudad" maxlength="64"></label>
 <div id="matches"></div><div id="atlas"></div>
-<label>Altitud · m<input id="elev" type="number" step="1" min="-430" max="6000"></label>
-<select id="city" aria-label="Ubicación"></select>
-<div class="grid"><label>Latitud ° N<input id="latitude" type="number" step="any" min="0" max="90"></label>
-<label>Longitud ° E<input id="longitude" type="number" step="any" min="-180" max="180"></label></div>
-<label>Zona horaria<input id="tz" placeholder="Europe/Madrid"></label>
-<div class="grid"><label>Desfase UTC (h)<input id="zone" type="number" step=".25" min="-12" max="14"></label>
-<label><input id="autoZone" type="checkbox" style="width:auto;display:inline;vertical-align:middle"> Automático</label></div>
+<label><span data-tx="altitud-m"></span><input id="elev" type="number" step="1" min="-430" max="6000"></label>
+<select id="city" data-tx-label="ubicacion"></select>
+<div class="grid"><label><span data-tx="latitud-n"></span><input id="latitude" type="number" step="any" min="0" max="90"></label>
+<label><span data-tx="longitud-e"></span><input id="longitude" type="number" step="any" min="-180" max="180"></label></div>
+<label><span data-tx="zona-horaria"></span><input id="tz" placeholder="Europe/Madrid"></label>
+<div class="grid"><label><span data-tx="desfase-utc-h"></span><input id="zone" type="number" step=".25" min="-12" max="14"></label>
+<label><input id="autoZone" type="checkbox" style="width:auto;display:inline;vertical-align:middle"> <span data-tx="automatico"></span></label></div>
 <p class="hint" id="zoneNote"></p>
-<small><span id="hemi">Hemisferio norte.</span> Longitud negativa al oeste. La altitud se guarda como referencia. GeoNames · Natural Earth.</small></details>
-<details id="travelPanel"><summary>Usarlo en otro lugar</summary><div id="travel"></div></details>
-<details id="wallPanel" hidden><summary>Orientación de la pared</summary><div id="wallBox"></div></details>
-<details id="personal" open><summary>Personalización</summary><div id="customDial"></div></details>
-<details id="parameters" open hidden><summary>Geometría y fabricación</summary>
+<small><span id="hemi" data-tx="hemisferio-norte"></span> <span data-tx="longitud-negativa-al-oeste"></span></small></details>
+<details id="travelPanel"><summary data-tx="usarlo-en-otro-lugar"></summary><div id="travel"></div></details>
+<details id="wallPanel" hidden><summary data-tx="orientacion-de-la-pared"></summary><div id="wallBox"></div></details>
+<details id="personal" open><summary data-tx="personalizacion"></summary><div id="customDial"></div></details>
+<details id="parameters" open hidden><summary data-tx="geometria-y-fabricacion"></summary>
 <label><span id="sizeName"></span><input id="size" type="number" min="70" max="1000" step="1"></label>
-<p id="measures"></p><p id="burden" class="hint" role="status" hidden></p><p class="hint" id="process"></p><p class="hint">El kit reúne piezas STL, contornos de corte, escalas a tamaño real y un cuaderno de montaje en PDF. Diseño sin validación física. Tornillería y adhesivos aparte.</p></details>
-<details open id="fabrication"><summary>Óptica y fabricación</summary>
-<div class="grid"><label>Separación (mm)<select id="L"></select></label><label>Paso de trama (mm)<select id="p"></select></label></div>
+<p id="measures"></p><p id="burden" class="hint" role="status" hidden></p><p class="hint" id="process"></p><p class="hint" data-tx="el-kit-reune-piezas-stl"></p></details>
+<details open id="fabrication"><summary data-tx="optica-y-fabricacion"></summary>
+<div class="grid"><label><span data-tx="separacion-mm"></span><select id="L"></select></label><label><span data-tx="paso-de-trama-mm"></span><select id="p"></select></label></div>
 <p id="dims"></p><p id="limit" class="hint"></p>
 </details><details id="project"></details><button id="reset" hidden></button>
 </aside>
 </main>
-<footer><a href="../changelog.html#dial">SunDial 0.19.0</a> · SunMagic 0.31.0 · SunEngine 0.11.0</footer>
-<script src="libra.js?v=e9baefb0064c4e19"></script><script defer src="../lessons.js?v=0310"></script></body></html>
+<footer><a href="../changelog.html#dial">SunDial 0.20.0</a> · SunMagic 0.32.0 · SunEngine 0.12.0</footer>
+<script src="libra.js?v=c72c564e6b9ec6e9"></script><script defer src="../lessons.js?v=0320"></script></body></html>
